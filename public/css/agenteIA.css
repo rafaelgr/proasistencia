@@ -1,0 +1,418 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f7fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+#agenteIA {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* CABECERA */
+
+.ia-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    background: #28536c;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.ia-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.ia-titulo {
+    flex: 1;
+}
+
+.ia-titulo h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.ia-titulo span {
+    font-size: 11px;
+    opacity: 0.8;
+    letter-spacing: 1px;
+}
+
+.ia-btn-cabecera {
+    background: transparent;
+    border: 0;
+    color: white;
+    font-size: 18px;
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.ia-btn-cabecera:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* CONVERSACIÓN */
+
+#iaConversacion {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.ia-bienvenida {
+    text-align: center;
+    margin: 65px auto 0;
+    max-width: 450px;
+    color: #657786;
+}
+
+.ia-bienvenida > i {
+    color: #28536c;
+    margin-bottom: 15px;
+}
+
+.ia-bienvenida h2 {
+    color: #28536c;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.ia-bienvenida p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* MENSAJES */
+
+.ia-mensaje {
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ia-mensaje-usuario {
+    background: #e0ebf3;
+    color: #203d50;
+    margin-left: 15%;
+}
+
+.ia-mensaje-asistente {
+    background: white;
+    border: 1px solid #e0e5eb;
+    color: #333;
+    margin-right: 8%;
+}
+
+/* PROCESAMIENTO */
+
+#iaProcesando {
+    padding: 12px 24px;
+    color: #28536c;
+    font-size: 13px;
+}
+
+/* ARCHIVO ADJUNTO */
+
+#iaArchivoAdjunto {
+    margin: 0 15px 8px;
+    padding: 10px 14px;
+    border: 1px solid #d5dce3;
+    background: white;
+    border-radius: 8px;
+    color: #28536c;
+}
+
+#iaArchivoAdjunto > i {
+    color: #c0392b;
+    font-size: 20px;
+    margin-right: 8px;
+}
+
+#iaNombreArchivo {
+    overflow-wrap: anywhere;
+}
+
+#btnEliminarArchivo {
+    float: right;
+    border: none;
+    background: transparent;
+    color: #888;
+    cursor: pointer;
+}
+
+/* ENTRADA */
+
+.ia-entrada {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin: 10px 15px;
+    padding: 10px;
+    background: white;
+    border: 1px solid #ccd5de;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+#iaMensaje {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    resize: none;
+    padding: 8px;
+    font-size: 14px;
+    background: transparent;
+}
+
+.ia-btn-adjuntar,
+.ia-btn-enviar {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.ia-btn-adjuntar {
+    background: #edf1f5;
+    color: #28536c;
+}
+
+.ia-btn-enviar {
+    background: #28536c;
+    color: white;
+}
+
+.ia-btn-enviar:hover {
+    background: #1d4055;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* PIE */
+
+.ia-pie {
+    text-align: center;
+    padding: 4px 10px 12px;
+    color: #89939d;
+    font-size: 11px;
+}
+
+/* CONFIRMACIÓN DE OPERACIONES */
+
+.ia-confirmacion {
+    white-space: normal;
+}
+
+.ia-confirmacion h4 {
+    color: #28536c;
+    font-weight: 600;
+    margin: 5px 0 18px;
+}
+
+.ia-resumen {
+    margin-bottom: 18px;
+}
+
+.ia-resumen-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 7px 0;
+    border-bottom: 1px solid #e5e9ed;
+    font-size: 13px;
+}
+
+.ia-resumen-fila span {
+    color: #657786;
+}
+
+.ia-resumen-fila strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* TABLA DE FACTURAS */
+
+.ia-tabla-facturas {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.ia-tabla-facturas thead th {
+    background: #28536c;
+    color: white;
+    vertical-align: middle;
+}
+
+.ia-tabla-facturas td {
+    vertical-align: middle !important;
+}
+
+.ia-tabla-facturas td:last-child,
+.ia-tabla-facturas th:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* TOTAL */
+
+.ia-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #edf2f6;
+    border-radius: 6px;
+    padding: 14px;
+    margin: 10px 0 18px;
+    color: #28536c;
+}
+
+.ia-total strong {
+    font-size: 22px;
+}
+
+/* AVISOS */
+
+.ia-avisos {
+    font-size: 13px;
+}
+
+.ia-avisos ul {
+    padding-left: 20px;
+    margin-top: 8px;
+}
+
+/* BOTONES */
+
+.ia-confirmacion-botones {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+/* DOCUMENTO CREADO */
+
+.ia-documento-creado {
+    white-space: normal;
+    padding: 12px;
+    background: #f4faf5;
+    border: 1px solid #c5dfca;
+    border-radius: 8px;
+}
+
+.ia-documento-creado h4 {
+    color: #28743d;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.ia-documento-creado h4 i {
+    margin-right: 6px;
+}
+
+/* SELECCIÓN MÚLTIPLE DE PDF */
+
+#iaNombreArchivo {
+    display: block;
+    margin-top: 8px;
+    max-height: 160px;
+    overflow-y: auto;
+}
+
+.ia-adjunto-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid #e5e9ed;
+}
+
+.ia-adjunto-fila span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.ia-adjunto-fila:last-child {
+    border-bottom: none;
+}
+
+.ia-quitar-pdf {
+    color: #c0392b;
+    flex-shrink: 0;
+}
+
+/* DOCUMENTOS DE PAGO MÚLTIPLES */
+
+.ia-documento-lote {
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #f8fafc;
+    border: 1px solid #d5dce3;
+    border-radius: 8px;
+}
+
+.ia-seleccion-documento {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: #28536c;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.ia-seleccion-documento input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.ia-documento-lote summary {
+    cursor: pointer;
+    color: #28536c;
+    font-size: 13px;
+    padding: 8px 0;
+}
+
+.ia-documento-lote details[open] summary {
+    margin-bottom: 10px;
+    border-bottom: 1px solid #d5dce3;
+}
+
+.ia-documento-lote .ia-total strong {
+    font-size: 18px;
+}
