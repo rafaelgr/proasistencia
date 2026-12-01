@@ -114,7 +114,7 @@ function mostrarArchivosIA() {
     archivosIA.forEach(function (archivo, i) {
         var fila = $('<div>').addClass('ia-adjunto-fila');
         fila.append($('<span>').text(archivo.name));
-        fila.append($('<button>').attr({type:'button', title:'Eliminar PDF'})
+        fila.append($('<button>').attr({ type: 'button', title: 'Eliminar PDF' })
             .addClass('btn btn-default btn-xs ia-quitar-pdf')
             .append($('<i>').addClass('fa fa-times'))
             .on('click', function () {
@@ -136,7 +136,7 @@ function eliminarArchivoIA() {
 function solicitarAnalisisIA(mensaje, archivo) {
     var opciones = {
         type: 'POST', url: myconfig.apiUrl + '/api/agente_ia/mensaje',
-        dataType: 'json', headers: {Authorization: 'Bearer ' + usuarioIA.tokenIA},
+        dataType: 'json', headers: { Authorization: 'Bearer ' + usuarioIA.tokenIA },
         timeout: 180000
     };
     if (archivo) {
@@ -148,7 +148,7 @@ function solicitarAnalisisIA(mensaje, archivo) {
         opciones.contentType = false;
     } else {
         opciones.contentType = 'application/json';
-        opciones.data = JSON.stringify({mensaje: mensaje});
+        opciones.data = JSON.stringify({ mensaje: mensaje });
     }
     return $.ajax(opciones);
 }
@@ -163,7 +163,7 @@ async function enviarMensajeIA() {
     if (!mensaje) { $('#iaMensaje').focus(); return; }
     if (!comprobarSesionIA()) return;
     var archivos = archivosIA.slice();
-    agregarMensajeIA(mensaje, 'usuario', archivos.map(function(a){return a.name;}).join('\n'));
+    agregarMensajeIA(mensaje, 'usuario', archivos.map(function (a) { return a.name; }).join('\n'));
     $('#iaMensaje').val('');
     cambiarEstadoProcesandoIA(true);
     var documentos = [], hashes = new Set(), analizados = 0;
@@ -176,7 +176,7 @@ async function enviarMensajeIA() {
         for (var i = 0; i < archivos.length; i++) {
             if (!comprobarSesionIA()) break;
             var archivo = archivos[i];
-            progresoIA('Analizando PDF ' + (i+1) + ' de ' + archivos.length + ': ' + archivo.name);
+            progresoIA('Analizando PDF ' + (i + 1) + ' de ' + archivos.length + ': ' + archivo.name);
             try {
                 var resultado = await solicitarAnalisisIA(mensaje, archivo);
                 analizados++;
@@ -187,7 +187,7 @@ async function enviarMensajeIA() {
                         continue;
                     }
                     if (datos.hashPdf) hashes.add(datos.hashPdf);
-                    documentos.push({datos: datos, archivo: archivo, seleccionado: true});
+                    documentos.push({ datos: datos, archivo: archivo, seleccionado: true });
                 } else {
                     agregarMensajeIA(archivo.name + '\n' + (resultado && resultado.respuesta || 'No se ha recibido respuesta.'), 'asistente');
                 }
@@ -199,7 +199,7 @@ async function enviarMensajeIA() {
         }
         agregarMensajeIA('PDF analizados: ' + analizados + ' de ' + archivos.length + '. Disponibles para crear: ' + documentos.length + '.', 'asistente');
         if (documentos.length) {
-            confirmacionIA = {documentos: documentos};
+            confirmacionIA = { documentos: documentos };
             mostrarConfirmacionIA();
         } else eliminarArchivoIA();
     } catch (err) {
@@ -313,11 +313,36 @@ function mostrarConfirmacionIA() {
     panel.append($('<h4>').text('Seleccionar documentos de pago'));
     lote.documentos.forEach(function (doc) {
         var bloque = $('<div>').addClass('ia-documento-lote');
-        var check = $('<input>').attr('type','checkbox').prop('checked', true);
+        var check = $('<input>').attr('type', 'checkbox').prop('checked', true);
         var etiqueta = $('<label>').addClass('ia-seleccion-documento').append(check).append($('<span>').text(doc.archivo.name));
         bloque.append(etiqueta);
         var detalle = $('<details>').prop('open', lote.documentos.length === 1);
-        detalle.append($('<summary>').text(doc.datos.numeroFacturas + ' facturas · ' + formatearImporteIA(doc.datos.importeTotal)));
+        var numeroFacturas = Number(doc.datos.numeroFacturas || 0);
+        var numeroAnticipos = Number(doc.datos.numeroAnticipos || 0);
+
+        var resumenDocumento = [];
+
+        if (numeroFacturas > 0) {
+            resumenDocumento.push(
+                numeroFacturas +
+                (numeroFacturas === 1 ? ' factura' : ' facturas')
+            );
+        }
+
+        if (numeroAnticipos > 0) {
+            resumenDocumento.push(
+                numeroAnticipos +
+                (numeroAnticipos === 1 ? ' anticipo' : ' anticipos')
+            );
+        }
+
+        resumenDocumento.push(
+            formatearImporteIA(doc.datos.importeTotal)
+        );
+
+        detalle.append(
+            $('<summary>').text(resumenDocumento.join(' · '))
+        );
         detalle.append(crearDetalleDocumentoIA(doc.datos));
         bloque.append(detalle);
         panel.append(bloque);
@@ -327,31 +352,40 @@ function mostrarConfirmacionIA() {
     var texto = $('<span>'), importe = $('<strong>');
     total.append(texto, importe); panel.append(total);
     var botones = $('<div>').addClass('ia-confirmacion-botones');
-    var cancelar = $('<button>').attr('type','button').addClass('btn btn-default').text('Cancelar').on('click', cancelarConfirmacionIA);
-    var crear = $('<button>').attr('type','button').addClass('btn btn-success').on('click', confirmarDocumentoPagoIA);
+    var cancelar = $('<button>').attr('type', 'button').addClass('btn btn-default').text('Cancelar').on('click', cancelarConfirmacionIA);
+    var crear = $('<button>').attr('type', 'button').addClass('btn btn-success').on('click', confirmarDocumentoPagoIA);
     botones.append(cancelar, crear); panel.append(botones);
     contenedor.append(panel); lote.panel = panel;
     function actualizar() {
-        var seleccion = lote.documentos.filter(function(d){return d.seleccionado;});
-        var centimos = seleccion.reduce(function(t,d){return t + Math.round(Number(d.datos.importeTotal)*100);},0);
+        var seleccion = lote.documentos.filter(function (d) { return d.seleccionado; });
+        var centimos = seleccion.reduce(function (t, d) { return t + Math.round(Number(d.datos.importeTotal) * 100); }, 0);
         texto.text(seleccion.length + ' documentos seleccionados');
-        importe.text(formatearImporteIA(centimos/100));
+        importe.text(formatearImporteIA(centimos / 100));
         crear.text(seleccion.length === 1 ? 'Crear documento de pago' : 'Crear ' + seleccion.length + ' documentos de pago').prop('disabled', !seleccion.length);
     }
     actualizar(); desplazarConversacionIA();
 }
 
 function crearDetalleDocumentoIA(datos) {
+
     var panel = $('<div>').addClass('ia-confirmacion');
+
+    var facturas = datos.facturas || [];
+    var anticipos = datos.anticipos || [];
+
     // DATOS GENERALES
 
     var resumen = $('<div>').addClass('ia-resumen');
 
     var campos = [
         ['Nombre', datos.nombre],
-        ['Fecha', String(datos.fecha || '').slice(0,10).split('-').reverse().join('/')],
+        ['Fecha', String(datos.fecha || '')
+            .slice(0, 10).split('-').reverse().join('/')],
         ['Empresa ID', datos.empresaId],
-        ['Número de facturas', datos.numeroFacturas]
+        ['Empresa', datos.empresaNombre || ''],
+        ['Número de operaciones', datos.numeroOperaciones],
+        ['Número de facturas', datos.numeroFacturas],
+        ['Número de anticipos', datos.numeroAnticipos]
     ];
 
     campos.forEach(function (campo) {
@@ -368,57 +402,199 @@ function crearDetalleDocumentoIA(datos) {
 
     // TABLA DE FACTURAS
 
-    var tabla = $('<table>').addClass(
-        'table table-bordered table-striped ia-tabla-facturas'
-    );
+    if (facturas.length > 0) {
 
-    var cabecera = $('<tr>');
-
-    [
-        'Referencia',
-        'Proveedor',
-        'Nº factura',
-        'Importe'
-    ].forEach(function (titulo) {
-
-        cabecera.append($('<th>').text(titulo));
-
-    });
-
-    tabla.append($('<thead>').append(cabecera));
-
-    var cuerpo = $('<tbody>');
-
-    (datos.facturas || []).forEach(function (factura) {
-
-        var fila = $('<tr>');
-
-        fila.append($('<td>').text(factura.referencia));
-        fila.append($('<td>').text(factura.proveedor));
-        fila.append($('<td>').text(factura.numeroFactura));
-
-        fila.append(
-            $('<td>')
-                .addClass('text-right')
-                .text(formatearImporteIA(factura.importe))
+        panel.append(
+            $('<h4>').text('Facturas')
         );
 
-        cuerpo.append(fila);
-    });
+        var tabla = $('<table>').addClass(
+            'table table-bordered table-striped ia-tabla-facturas'
+        );
 
-    tabla.append(cuerpo);
+        var cabecera = $('<tr>');
 
-    panel.append(
-        $('<div>')
-            .addClass('table-responsive')
-            .append(tabla)
-    );
+        [
+            'Referencia',
+            'Proveedor',
+            'Nº factura',
+            'Importe'
+        ].forEach(function (titulo) {
 
-    // IMPORTE TOTAL
+            cabecera.append(
+                $('<th>')
+                    .toggleClass('text-right', titulo === 'Importe')
+                    .text(titulo)
+            );
+        });
+
+        tabla.append($('<thead>').append(cabecera));
+
+        var cuerpo = $('<tbody>');
+
+        facturas.forEach(function (factura) {
+
+            var fila = $('<tr>');
+
+            fila.append(
+                $('<td>').text(factura.referencia)
+            );
+
+            fila.append(
+                $('<td>').text(factura.proveedor)
+            );
+
+            fila.append(
+                $('<td>').text(factura.numeroFactura)
+            );
+
+            fila.append(
+                $('<td>')
+                    .addClass('text-right')
+                    .text(formatearImporteIA(factura.importe))
+            );
+
+            cuerpo.append(fila);
+        });
+
+        tabla.append(cuerpo);
+
+        panel.append(
+            $('<div>')
+                .addClass('table-responsive')
+                .append(tabla)
+        );
+
+        var totalFacturas = $('<div>').addClass('ia-total');
+
+        totalFacturas.append(
+            $('<span>').text('Total facturas')
+        );
+
+        totalFacturas.append(
+            $('<strong>').text(
+                formatearImporteIA(datos.importeFacturas)
+            )
+        );
+
+        panel.append(totalFacturas);
+    }
+
+    // TABLA DE ANTICIPOS
+
+    if (anticipos.length > 0) {
+
+        panel.append(
+            $('<h4>').text('Anticipos')
+        );
+
+        var tablaAnticipos = $('<table>').addClass(
+            'table table-bordered table-striped ia-tabla-facturas'
+        );
+
+        var cabeceraAnticipos = $('<tr>');
+
+        [
+            'Nº anticipo',
+            'Proveedor',
+            'Factura asociada',
+            'Importe'
+        ].forEach(function (titulo) {
+
+            cabeceraAnticipos.append(
+                $('<th>')
+                    .toggleClass('text-right', titulo === 'Importe')
+                    .text(titulo)
+            );
+        });
+
+        tablaAnticipos.append(
+            $('<thead>').append(cabeceraAnticipos)
+        );
+
+        var cuerpoAnticipos = $('<tbody>');
+
+        anticipos.forEach(function (anticipo) {
+
+            var fila = $('<tr>');
+
+            fila.append(
+                $('<td>').text(anticipo.numeroAnticipo)
+            );
+
+            fila.append(
+                $('<td>').text(anticipo.proveedor)
+            );
+
+            // Factura asociada al anticipo
+
+            var celdaFactura = $('<td>');
+
+            if (anticipo.facturaAsociada) {
+
+                celdaFactura.append(
+                    $('<strong>').text(
+                        anticipo.facturaAsociada.referencia
+                    )
+                );
+
+                celdaFactura.append(
+                    $('<div>').text(
+                        'Nº factura: ' +
+                        anticipo.facturaAsociada.numeroFactura
+                    )
+                );
+
+            } else {
+
+                celdaFactura.append(
+                    $('<span>')
+                        .addClass('text-muted')
+                        .text('Sin factura asociada')
+                );
+            }
+
+            fila.append(celdaFactura);
+
+            fila.append(
+                $('<td>')
+                    .addClass('text-right')
+                    .text(formatearImporteIA(anticipo.importe))
+            );
+
+            cuerpoAnticipos.append(fila);
+        });
+
+        tablaAnticipos.append(cuerpoAnticipos);
+
+        panel.append(
+            $('<div>')
+                .addClass('table-responsive')
+                .append(tablaAnticipos)
+        );
+
+        var totalAnticipos = $('<div>').addClass('ia-total');
+
+        totalAnticipos.append(
+            $('<span>').text('Total anticipos')
+        );
+
+        totalAnticipos.append(
+            $('<strong>').text(
+                formatearImporteIA(datos.importeAnticipos)
+            )
+        );
+
+        panel.append(totalAnticipos);
+    }
+
+    // IMPORTE TOTAL DEL DOCUMENTO
 
     var total = $('<div>').addClass('ia-total');
 
-    total.append($('<span>').text('Importe total'));
+    total.append(
+        $('<span>').text('Importe total del documento')
+    );
 
     total.append(
         $('<strong>').text(
@@ -428,21 +604,39 @@ function crearDetalleDocumentoIA(datos) {
 
     panel.append(total);
 
-    // AVISOS
+    // AVISOS GENERALES Y DE ANTICIPOS
 
-    if (datos.avisos && datos.avisos.length > 0) {
+    var listaAvisos = (datos.avisos || []).slice();
+
+    anticipos.forEach(function (anticipo) {
+
+        (anticipo.avisos || []).forEach(function (aviso) {
+
+            var texto = 'Anticipo ' +
+                anticipo.numeroAnticipo + ': ' + aviso;
+
+            if (listaAvisos.indexOf(texto) === -1) {
+                listaAvisos.push(texto);
+            }
+        });
+    });
+
+    if (listaAvisos.length > 0) {
 
         var avisos = $('<div>')
             .addClass('alert alert-warning ia-avisos');
 
-        avisos.append($('<strong>').text('Avisos'));
+        avisos.append(
+            $('<strong>').text('Avisos')
+        );
 
         var lista = $('<ul>');
 
-        datos.avisos.forEach(function (aviso) {
+        listaAvisos.forEach(function (aviso) {
 
-            lista.append($('<li>').text(aviso));
-
+            lista.append(
+                $('<li>').text(aviso)
+            );
         });
 
         avisos.append(lista);
@@ -452,7 +646,6 @@ function crearDetalleDocumentoIA(datos) {
 
     return panel;
 }
-
 function comprobarSesionIA() {
 
     var usuarioActual = null;
@@ -552,7 +745,7 @@ function cancelarConfirmacionIA() {
 async function confirmarDocumentoPagoIA() {
     if (procesandoIA || !confirmacionIA || !comprobarSesionIA()) return;
     var lote = confirmacionIA;
-    var seleccion = lote.documentos.filter(function(d){return d.seleccionado;});
+    var seleccion = lote.documentos.filter(function (d) { return d.seleccionado; });
     if (!seleccion.length) return;
     lote.panel.find('button, input').prop('disabled', true);
     cambiarEstadoProcesandoIA(true);
@@ -561,15 +754,15 @@ async function confirmarDocumentoPagoIA() {
         for (var i = 0; i < seleccion.length; i++) {
             if (!comprobarSesionIA()) break;
             var doc = seleccion[i];
-            progresoIA('Creando documento ' + (i+1) + ' de ' + seleccion.length + ': ' + doc.archivo.name);
+            progresoIA('Creando documento ' + (i + 1) + ' de ' + seleccion.length + ': ' + doc.archivo.name);
             intentados++;
             var resultado;
             try {
                 resultado = await $.ajax({
                     type: 'POST',
-                    url: myconfig.apiUrl + '/api/documentos_pago/ia/crear?' + $.param({nombreArchivo:doc.archivo.name,nombre:doc.datos.nombre,fecha:doc.datos.fecha}),
-                    headers: {Authorization:'Bearer ' + usuarioIA.tokenIA},
-                    data: doc.archivo, processData:false, contentType:'application/pdf', dataType:'json', timeout:180000
+                    url: myconfig.apiUrl + '/api/documentos_pago/ia/crear?' + $.param({ nombreArchivo: doc.archivo.name, nombre: doc.datos.nombre, fecha: doc.datos.fecha }),
+                    headers: { Authorization: 'Bearer ' + usuarioIA.tokenIA },
+                    data: doc.archivo, processData: false, contentType: 'application/pdf', dataType: 'json', timeout: 180000
                 });
                 if (!resultado || resultado.creado !== true) throw new Error('Creación no confirmada');
             } catch (err) {
@@ -584,7 +777,7 @@ async function confirmarDocumentoPagoIA() {
             catch (err) { agregarMensajeIA(doc.archivo.name + ': creado. ID: ' + resultado.documentoPagoId, 'asistente'); }
         }
     } finally {
-        agregarMensajeIA('Resumen de creación\nCreados: ' + creados + '\nSin confirmación: ' + inciertos + '\nSeleccionados no intentados: ' + (seleccion.length-intentados) + '\nNo seleccionados: ' + (lote.documentos.length-seleccion.length), 'asistente');
+        agregarMensajeIA('Resumen de creación\nCreados: ' + creados + '\nSin confirmación: ' + inciertos + '\nSeleccionados no intentados: ' + (seleccion.length - intentados) + '\nNo seleccionados: ' + (lote.documentos.length - seleccion.length), 'asistente');
         confirmacionIA = null;
         eliminarArchivoIA();
         cambiarEstadoProcesandoIA(false);
@@ -611,9 +804,30 @@ function mostrarDocumentoPagoCreadoIA(resultado) {
     var campos = [
         ['Documento ID', resultado.documentoPagoId],
         ['Nombre', resultado.nombre],
-        ['Fecha', String(resultado.fecha || '').slice(0,10).split('-').reverse().join('/')],
-        ['Facturas asociadas', resultado.numeroFacturas],
-        ['Importe total', formatearImporteIA(resultado.importeTotal)],
+        ['Fecha', String(resultado.fecha || '')
+            .slice(0, 10).split('-').reverse().join('/')],
+
+        ['Número de operaciones', resultado.numeroOperaciones],
+
+        ['Facturas directas', resultado.numeroFacturas],
+
+        ['Anticipos', resultado.numeroAnticipos],
+
+        ['Facturas asociadas a anticipos',
+            resultado.numeroFacturasAsociadas],
+
+        ['Total facturas vinculadas',
+            resultado.totalFacturasVinculadas],
+
+        ['Importe facturas',
+            formatearImporteIA(resultado.importeFacturas)],
+
+        ['Importe anticipos',
+            formatearImporteIA(resultado.importeAnticipos)],
+
+        ['Importe total',
+            formatearImporteIA(resultado.importeTotal)],
+
         ['Archivo PDF', resultado.pdf]
     ];
 

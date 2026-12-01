@@ -59,10 +59,12 @@ function initForm() {
 
     $("#chkActivo").change(function () {
         if ($('#chkActivo').prop('checked')) {
-             var d = moment(new Date).format('DD/MM/YYYY')
-             vm.fechaBaja(d);
-        } else {
+            var d = moment(new Date).format('DD/MM/YYYY')
+            vm.fechaAlta(d);
             vm.fechaBaja(null);
+        } else {
+            var f = moment(new Date).format('DD/MM/YYYY')
+            vm.fechaBaja(f);
         }
     });
 
@@ -139,7 +141,7 @@ function loadData(data) {
     vm.usuarioId(data.usuarioId);
     vm.nombre(data.nombre);
     vm.login(data.login);
-    vm.password(data.password);
+    vm.password('');
     vm.email(data.email);
     for (var i = 0; i < posiblesNiveles.length; i++) {
         if (posiblesNiveles[i].id == data.nivel) {
@@ -156,20 +158,36 @@ function loadData(data) {
 }
 
 function datosOK() {
-    // antes de la validación de form hay que verificar las password
-    if ($('#txtPassword1').val() !== "") {
-        // si ha puesto algo, debe coincidir con el otro campo
-        if ($('#txtPassword1').val() !== $('#txtPassword2').val()) {
+
+    // Comprobar si se ha introducido una nueva contraseña
+    var password1 = $('#txtPassword1').val() || '';
+    var password2 = $('#txtPassword2').val() || '';
+
+    // Por defecto no se modifica la contraseña existente
+    vm.password('');
+
+    // Si se introduce una contraseña, ambas deben coincidir
+    if (password1 !== '' || password2 !== '') {
+
+        if (password1 !== password2) {
             mostrarMensajeSmart('Las contraseñas no coinciden');
             return false;
         }
-        vm.password($("#txtPassword1").val());
+
+        if (password1.trim() === '') {
+            mostrarMensajeSmart('La contraseña no puede estar vacía');
+            return false;
+        }
+
+        vm.password(password1);
     }
-    // controlamos que si es un alta debe dar una contraseña.
-    if (vm.usuarioId() === 0 && $('#txtPassword1').val() === "") {
+
+    // En las altas es obligatorio introducir una contraseña
+    if (Number(vm.usuarioId()) === 0 && password1 === '') {
         mostrarMensajeSmart('Debe introducir una contraseña en el alta');
         return false;
     }
+
     $('#frmUsuario').validate({
         rules: {
             cmbNivel: {
@@ -192,7 +210,7 @@ function datosOK() {
                 greaterThan: "#txtFechaAlta",
             },
         },
-        // Messages for form validation
+        // Messages for validation
         messages: {
             cmbNivel: {
                 required: "Debe seleccionar un nivel"
@@ -216,12 +234,15 @@ function datosOK() {
             error.insertAfter(element.parent());
         }
     });
+
     var opciones = $("#frmUsuario").validate().settings;
+
     if (vm.nivel()) {
         opciones.rules.cmbNivel.required = false;
     } else {
         opciones.rules.cmbNivel.required = true;
     }
+
     return $('#frmUsuario').valid();
 }
 
@@ -235,13 +256,18 @@ function aceptar() {
                 "login": vm.login(),
                 "email": vm.email(),
                 "nombre": vm.nombre(),
-                "password": vm.password(),
-                "nivel": vm.nivel().idl,
+                "nivel": vm.nivel().id,
                 "fechaAlta": spanishDbDate(vm.fechaAlta()),
                 "fechaBaja": spanishDbDate(vm.fechaBaja()),
                 "activo": $('#chkActivo').prop('checked')
             }
         };
+
+        // Solo enviar la contraseña si se ha introducido una nueva
+        if (vm.password()) {
+            data.usuario.password = vm.password();
+        }
+
         if (adminId == 0) {
             $.ajax({
                 type: "POST",
