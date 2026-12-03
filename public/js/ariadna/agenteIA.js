@@ -343,6 +343,45 @@ function mostrarConfirmacionIA() {
         detalle.append(
             $('<summary>').text(resumenDocumento.join(' · '))
         );
+
+        // Contabilizar los avisos del documento
+        var numeroAvisos = (doc.datos.avisos || []).length;
+
+        // Avisos de las facturas
+        (doc.datos.facturas || []).forEach(function (factura) {
+            numeroAvisos += (factura.avisos || []).length;
+        });
+
+        // Avisos de los anticipos
+        (doc.datos.anticipos || []).forEach(function (anticipo) {
+            numeroAvisos += (anticipo.avisos || []).length;
+        });
+
+        // Mostrar los avisos aunque el detalle esté plegado
+        if (numeroAvisos > 0) {
+
+            var avisoDocumento = $('<div>')
+                .addClass('text-warning')
+                .css({
+                    marginTop: '8px',
+                    fontWeight: '600'
+                });
+
+            avisoDocumento.append(
+                $('<i>').addClass('fa fa-exclamation-triangle')
+            );
+
+            avisoDocumento.append(
+                document.createTextNode(
+                    ' ' + numeroAvisos +
+                    (numeroAvisos === 1 ? ' aviso' : ' avisos') +
+                    '. Desplegar para consultar.'
+                )
+            );
+
+            bloque.append(avisoDocumento);
+        }
+        
         detalle.append(crearDetalleDocumentoIA(doc.datos));
         bloque.append(detalle);
         panel.append(bloque);
@@ -607,6 +646,21 @@ function crearDetalleDocumentoIA(datos) {
     // AVISOS GENERALES Y DE ANTICIPOS
 
     var listaAvisos = (datos.avisos || []).slice();
+
+    // Avisos de las facturas
+    facturas.forEach(function (factura) {
+
+        (factura.avisos || []).forEach(function (aviso) {
+
+            var texto = 'Factura ' +
+                factura.referencia + ': ' + aviso;
+
+            if (listaAvisos.indexOf(texto) === -1) {
+                listaAvisos.push(texto);
+            }
+        });
+    });
+
 
     anticipos.forEach(function (anticipo) {
 
