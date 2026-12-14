@@ -202,7 +202,7 @@ function initTablaFacturas() {
                         return numeroDbf(data);
                     } else {
                         // quitar iconos y botones
-                        if (column === 0 || column === 18) {
+                        if (column === 0 || column === 19) {
                             return "";
                         } else {
                             return data;
@@ -220,11 +220,18 @@ function initTablaFacturas() {
         paging: true,
         pageLength: 100,
         stateSave: true,
-        "initComplete": function () {
+
+        drawCallback: function () {
             var dt = this.api();
 
-            dt.columns([5]).visible(false);
-            dt.columns([6]).visible(false);
+            calcularResumen(
+                dt.rows({ search: 'applied' }).data().toArray()
+            );
+        },
+         "initComplete": function () {
+            var dt = this.api();
+
+            dt.columns([5, 6, 16]).visible(false);
         },
 
         stateLoaded: function (settings, state) {
@@ -239,7 +246,7 @@ function initTablaFacturas() {
 
         columnDefs: [
             {
-                targets: 16, // 👉 columna botones (última)
+                targets: 19, // 👉 columna botones (última)
                 className: 'all'
             }
         ],
@@ -359,6 +366,11 @@ function initTablaFacturas() {
             { data: "vFPago" },
             { data: "observaciones" },
             { data: "dirTrabajo" },
+            {
+                data: "ultimaNotaWeb",
+                defaultContent: "",
+                render: $.fn.dataTable.render.text()
+            },
 
             // BOTONES
             {
@@ -442,8 +454,6 @@ function loadTablaFacturas(data) {
     dt.fnClearTable();
     dt.fnAddData(data);
     dt.fnDraw();
-
-    calcularResumen(data);
 }
 
 function buscarFacturas() {
@@ -936,7 +946,8 @@ function generarPdfFacturas() {
         14: 'Estado',
         15: 'Forma de pago',
         16: 'Observaciones',
-        17: 'Dir. Trabajo'
+        17: 'Dir. Trabajo',
+        18: 'Última nota web'
     };
 
 
@@ -958,7 +969,7 @@ function generarPdfFacturas() {
 
         if (
             index >= 1 &&
-            index <= 17 &&
+            index <= 18 &&
             index != 2 &&
             this.visible()
         ) {
@@ -1160,6 +1171,13 @@ function generarPdfFacturas() {
                     valor = row.dirTrabajo || '';
 
                     break;
+
+                // ÚLTIMA NOTA WEB
+                case 18:
+
+                    valor = row.ultimaNotaWeb || '';
+
+                    break;
             }
 
 
@@ -1328,6 +1346,14 @@ function generarPdfFacturas() {
 
                 columnStyles[posicionPDF] = {
                     cellWidth: 35
+                };
+
+                break;
+
+            case 18:    // Última nota web
+
+                columnStyles[posicionPDF] = {
+                    cellWidth: 40
                 };
 
                 break;

@@ -336,7 +336,14 @@ app.use('/api/notas', notas_router);
 // AGENTE INTELIGENCIA ARTIFICIAL
 app.use('/api/agente_ia', agente_ia_router);
 
-
+// MCP (servidor para Claude Desktop). Se carga con import() porque los .mjs son ESM
+let mcpRouter = null;
+app.use('/mcp', (req, res, next) =>
+  mcpRouter ? mcpRouter(req, res, next) : res.status(503).json({ error: 'MCP no disponible aún' })
+);
+import('./mcp/router.mjs')
+  .then((m) => { mcpRouter = m.default; })
+  .catch((err) => console.error('No se pudo cargar el MCP:', err));
 
 // -- start server
 var server = require('http').createServer(app);
@@ -350,7 +357,7 @@ ioAPI.init(io);
 
 //starting daemon
 setInterval(daemonApi.run, process.env.COMERCIALIZA_DELAY || 900000);
-//recordatoriosActaRecepcion.iniciar();
+recordatoriosActaRecepcion.iniciar();
 
 
 // -- console message
