@@ -860,8 +860,6 @@ function aceptar(salir) {
                 "nivelFormativoSalud": vm.nivelFormativoSalud(),
                 "nombreRepresentante": vm.nombreRepresentante(),
                 "dniRepresentante": vm.dniRepresentante(),
-                "nombreRepresentante": vm.nombreRepresentante(),
-                "dniRepresentante": vm.dniRepresentante(),
                 "direccionRepresentante": vm.direccionRepresentante(),
                 "poblacionRepresentante": vm.poblacionRepresentante(),
                 "codPostalRepresentante": vm.codPostalRepresentante(),

@@ -37,47 +37,47 @@ function initForm() {
     // asignación de eventos al clic
     $("#btnAceptar").click(aceptar);
 
-    $("#btnAceptar2").click(function() {
+    $("#btnAceptar2").click(function () {
         aceptar(false);
     });
-    
-    
+
+
     $("#btnSalir").click(salir());
-    
-    $("#frmDocumentoPago").submit(function() {
+
+    $("#frmDocumentoPago").submit(function () {
         return false;
     });
 
-    $("#frmAsociarFacturas").submit(function() {
+    $("#frmAsociarFacturas").submit(function () {
         return false;
     });
 
-    $("#frmAsociarAnticipos").submit(function() {
+    $("#frmAsociarAnticipos").submit(function () {
         return false;
     });
 
-    $("#frmAsociarRegistros").submit(function() {
+    $("#frmAsociarRegistros").submit(function () {
         return false;
     });
 
-    $("#frmAsociarRegistrosAnt").submit(function() {
+    $("#frmAsociarRegistrosAnt").submit(function () {
         return false;
     });
 
-    $("#frmNuevaFacturaAsociada").submit(function() {
+    $("#frmNuevaFacturaAsociada").submit(function () {
         return false;
     });
 
-    $("#frmNuevoAnticipoAsociado").submit(function() {
-        return false;
-    });
-    
-
-    $("#frmFacturasRegistros").submit(function() {
+    $("#frmNuevoAnticipoAsociado").submit(function () {
         return false;
     });
 
-    $("#frmAnticiposRegistros").submit(function() {
+
+    $("#frmFacturasRegistros").submit(function () {
+        return false;
+    });
+
+    $("#frmAnticiposRegistros").submit(function () {
         return false;
     });
 
@@ -97,8 +97,8 @@ function initForm() {
 
     //Evento de marcar/desmarcar todos los checks del grid facturas de gastos
     $('#checkMain').click(
-        function(e){
-            if($('#checkMain').prop('checked')) {
+        function (e) {
+            if ($('#checkMain').prop('checked')) {
                 $('.checkAll').prop('checked', true);
                 updateAll(true);
             } else {
@@ -110,8 +110,8 @@ function initForm() {
 
     //Evento de marcar/desmarcar todos los checks del grid de transferencias
     $('#checkMainRegistros').click(
-        function(e){
-            if($('#checkMainRegistros').prop('checked')) {
+        function (e) {
+            if ($('#checkMainRegistros').prop('checked')) {
                 $('.checkAllRegistros').prop('checked', true);
                 updateAllRegistros(true);
             } else {
@@ -123,8 +123,8 @@ function initForm() {
 
     //Evento de marcar/desmarcar todos los checks del grid de transferencias anticipos
     $('#checkMainRegistrosAnt').click(
-        function(e){
-            if($('#checkMainRegistrosAnt').prop('checked')) {
+        function (e) {
+            if ($('#checkMainRegistrosAnt').prop('checked')) {
                 $('.checkAllRegistrosAnt').prop('checked', true);
                 updateAllRegistrosAnt(true);
             } else {
@@ -136,8 +136,8 @@ function initForm() {
 
     //Evento de marcar/desmarcar todos los checks del grid anticipos de gastos
     $('#checkMainAnt').click(
-        function(e){
-            if($('#checkMainAnt').prop('checked')) {
+        function (e) {
+            if ($('#checkMainAnt').prop('checked')) {
                 $('.checkAllAnt').prop('checked', true);
                 updateAllAnt(true);
             } else {
@@ -148,23 +148,23 @@ function initForm() {
     );
 
     $.validator.addMethod("greaterThan",
-    function (value, element, params) {
-        var fv = moment(value, "DD/MM/YYYY").format("YYYY-MM-DD");
-        var fp = moment($(params).val(), "DD/MM/YYYY").format("YYYY-MM-DD");
-        if (!/Invalid|NaN/.test(new Date(fv))) {
-            return new Date(fv) >= new Date(fp);
-        } else {
-            // esto es debido a que permitimos que la segunda fecha nula
-            return true;
-        }
-    }, 'La fecha final debe ser mayor que la inicial.');
+        function (value, element, params) {
+            var fv = moment(value, "DD/MM/YYYY").format("YYYY-MM-DD");
+            var fp = moment($(params).val(), "DD/MM/YYYY").format("YYYY-MM-DD");
+            if (!/Invalid|NaN/.test(new Date(fv))) {
+                return new Date(fv) >= new Date(fp);
+            } else {
+                // esto es debido a que permitimos que la segunda fecha nula
+                return true;
+            }
+        }, 'La fecha final debe ser mayor que la inicial.');
     //
 
     $('#btnAceptarAsociarFacturas').hide();//botón oculto por defecto
     $('#btnAceptarAsociarRegistros').hide();
     $('#btnAceptarAsociarRegistrosAnt').hide();
     $("#btnAceptarAsociarAnticipos").hide();
-   
+
     initTablaFacturasAsociadas();
     initTablaAsociarFacturas();
     initTablaAsociarRegistros();
@@ -177,12 +177,12 @@ function initForm() {
 
 
     $('#upload-input').on('change', function () {
-        if(vm.documentoPagoId() == 0) {
+        if (vm.documentoPagoId() == 0) {
             aceptarUpload(this);
         } else {
             upload(this);
         }
-        
+
     });
 
 
@@ -193,28 +193,28 @@ function initForm() {
     if (documentoPagoId != 0) {
         //$('#pdfDoc').show();
         var data = {
-                documentoPagoId: documentoPagoId
-            }
-            if (cmd == "nuevo") {
-                mensNormal("Documento de pago creado con exito, puede ahora adjuntar las facturas de gastos asociadas.");
-            }
-            // hay que buscar ese elemento en concreto
+            documentoPagoId: documentoPagoId
+        }
+        if (cmd == "nuevo") {
+            mensNormal("Documento de pago creado con exito, puede ahora adjuntar las facturas de gastos asociadas.");
+        }
+        // hay que buscar ese elemento en concreto
         $.ajax({
             type: "GET",
             url: myconfig.apiUrl + "/api/documentos_pago/" + documentoPagoId,
             dataType: "json",
             contentType: "application/json",
             data: JSON.stringify(data),
-            success: function(data, status) {
+            success: function (data, status) {
                 // hay que mostrarlo en la zona de datos
                 loadData(data);
                 $('#facturasAsociadas').show();
                 $("#anticiposAsociados").show();
             },
-                            error: function (err) {
-                    mensErrorAjax(err);
-                    // si hay algo más que hacer lo haremos aquí.
-                }
+            error: function (err) {
+                mensErrorAjax(err);
+                // si hay algo más que hacer lo haremos aquí.
+            }
         });
     } else {
         // se trata de un alta ponemos el id a cero para indicarlo.
@@ -263,8 +263,8 @@ function loadData(data) {
     vm.nombre(data.nombre);
     vm.fecha(spanishDate(data.fecha));
     vm.pdf(data.pdf);
-     //se carga el pdf de la factura si existe
-     if(vm.pdf()) {
+    //se carga el pdf de la factura si existe
+    if (vm.pdf()) {
         loadDoc(vm.pdf());
     }
     vm.facturas(data.facturas);
@@ -274,7 +274,7 @@ function loadData(data) {
 }
 
 function datosOK() {
-    
+
     $('#frmDocumentoPago').validate({
         rules: {
             txtNombre: {
@@ -294,7 +294,7 @@ function datosOK() {
             }
         },
         // Do not change code below
-        errorPlacement: function(error, element) {
+        errorPlacement: function (error, element) {
             error.insertAfter(element.parent());
         }
     });
@@ -312,7 +312,7 @@ function datosOK2() {
                 required: true,
                 greaterThan: "#txtdFecha2"
             },
-            cmbEmpresas2: { required: true},
+            cmbEmpresas2: { required: true },
 
 
         },
@@ -324,7 +324,7 @@ function datosOK2() {
             txthFecha2: {
                 required: "Debe seleccionar una fecha"
             },
-            cmbEmpresas2: { required: 'Debe introducir una empresa'}
+            cmbEmpresas2: { required: 'Debe introducir una empresa' }
         },
         // Do not change code below
         errorPlacement: function (error, element) {
@@ -345,7 +345,7 @@ function datosOK3() {
                 required: true,
                 greaterThan: "#txtdFecha"
             },
-            cmbEmpresas: { required: true},
+            cmbEmpresas: { required: true },
 
 
         },
@@ -357,7 +357,7 @@ function datosOK3() {
             txthFecha: {
                 required: "Debe seleccionar una fecha"
             },
-            cmbEmpresas: { required: 'Debe introducir una empresa'}
+            cmbEmpresas: { required: 'Debe introducir una empresa' }
         },
         // Do not change code below
         errorPlacement: function (error, element) {
@@ -377,7 +377,7 @@ function datosOK4() {
                 required: true,
                 greaterThan: "#txtdFecha3"
             },
-            cmbEmpresas3: { required: true},
+            cmbEmpresas3: { required: true },
 
 
         },
@@ -389,7 +389,7 @@ function datosOK4() {
             txthFecha3: {
                 required: "Debe seleccionar una fecha"
             },
-            cmbEmpresas3: { required: 'Debe introducir una empresa'}
+            cmbEmpresas3: { required: 'Debe introducir una empresa' }
         },
         // Do not change code below
         errorPlacement: function (error, element) {
@@ -409,7 +409,7 @@ function datosOK5() {
                 required: true,
                 greaterThan: "#txtdFecha3"
             },
-            cmbEmpresas4: { required: true},
+            cmbEmpresas4: { required: true },
 
 
         },
@@ -421,7 +421,7 @@ function datosOK5() {
             txthFecha4: {
                 required: "Debe seleccionar una fecha"
             },
-            cmbEmpresas4: { required: 'Debe introducir una empresa'}
+            cmbEmpresas4: { required: 'Debe introducir una empresa' }
         },
         // Do not change code below
         errorPlacement: function (error, element) {
@@ -433,55 +433,55 @@ function datosOK5() {
 
 
 function aceptar(salir) {
-        if (!datosOK()) return;
-        if(!vm.pdf() || vm.pdf() == '') {
-            mensError("Se tiene que subir un PDF");
-            return;
+    if (!datosOK()) return;
+    if (!vm.pdf() || vm.pdf() == '') {
+        mensError("Se tiene que subir un PDF");
+        return;
+    }
+    var data = {
+        documentoPago: {
+            "documentoPagoId": vm.documentoPagoId(),
+            "nombre": vm.nombre(),
+            "fecha": spanishDbDate(vm.fecha()),
+            "pdf": vm.pdf(),
         }
-        var data = {
-            documentoPago: {
-                "documentoPagoId": vm.documentoPagoId(),
-                "nombre": vm.nombre(),
-                "fecha":spanishDbDate(vm.fecha()),
-                "pdf": vm.pdf(),
-            }
-        };
-        var verb = "POST";
-        var url =   myconfig.apiUrl + "/api/documentos_pago"
-        var returnUrl = "DocumentoPagoDetalle.html?cmd=nuevo&DocumentoPagoId=";
-    
-    
-        // caso modificación
-        if (documentoPagoId != 0) {
-            verb = "PUT";
-            url =  myconfig.apiUrl + "/api/documentos_pago/" + documentoPagoId;
-            returnUrl = "DocumentosPagoGeneral.html?ConservaFiltro=true&DocumentoPagoId=";
-        }
-            $.ajax({
-                type: verb,
-                url: url,
-                dataType: "json",
-                contentType: "application/json",
-                data: JSON.stringify(data),
-                success: function(data, status) {
-                    if(salir) {
-                        returnUrl = returnUrl + data.documentoPagoId;
-                        window.open(returnUrl, '_self');
-                    } else {
-                        if( verb == "POST") {
-                            returnUrl = returnUrl + data.documentoPagoId;
-                            window.open(returnUrl, '_self');
-                        } else {
-                            mensNormal('Documento de pago guardado guardado.');
-                        }
-                    }
-                    
-                },
-                                error: function (err) {
-                    mensErrorAjax(err);
-                    // si hay algo más que hacer lo haremos aquí.
+    };
+    var verb = "POST";
+    var url = myconfig.apiUrl + "/api/documentos_pago"
+    var returnUrl = "DocumentoPagoDetalle.html?cmd=nuevo&DocumentoPagoId=";
+
+
+    // caso modificación
+    if (documentoPagoId != 0) {
+        verb = "PUT";
+        url = myconfig.apiUrl + "/api/documentos_pago/" + documentoPagoId;
+        returnUrl = "DocumentosPagoGeneral.html?ConservaFiltro=true&DocumentoPagoId=";
+    }
+    $.ajax({
+        type: verb,
+        url: url,
+        dataType: "json",
+        contentType: "application/json",
+        data: JSON.stringify(data),
+        success: function (data, status) {
+            if (salir) {
+                returnUrl = returnUrl + data.documentoPagoId;
+                window.open(returnUrl, '_self');
+            } else {
+                if (verb == "POST") {
+                    returnUrl = returnUrl + data.documentoPagoId;
+                    window.open(returnUrl, '_self');
+                } else {
+                    mensNormal('Documento de pago guardado guardado.');
                 }
-            });
+            }
+
+        },
+        error: function (err) {
+            mensErrorAjax(err);
+            // si hay algo más que hacer lo haremos aquí.
+        }
+    });
 }
 
 function aceptarUpload(a) {
@@ -491,90 +491,90 @@ function aceptarUpload(a) {
         documentoPago: {
             "documentoPagoId": vm.documentoPagoId(),
             "nombre": vm.nombre(),
-            "fecha":spanishDbDate(vm.fecha()),
+            "fecha": spanishDbDate(vm.fecha()),
             "pdf": vm.pdf(),
         }
     };
     var verb = "POST";
-    var url =   myconfig.apiUrl + "/api/documentos_pago"
+    var url = myconfig.apiUrl + "/api/documentos_pago"
     var returnUrl = "DocumentoPagoDetalle.html?cmd=nuevo&DocumentoPagoId=";
 
-        $.ajax({
-            type: verb,
-            url: url,
-            dataType: "json",
-            contentType: "application/json",
-            data: JSON.stringify(data),
-            success: function(data, status) {
-                vm.documentoPagoId(data.documentoPagoId);
-                documentoPagoId = data.documentoPagoId;
-                upload(a)
-                //returnUrl = returnUrl + data.documentoPagoId;
-                //window.open(returnUrl, '_self');
-                
-            },
-                            error: function (err) {
-                mensErrorAjax(err);
-                // si hay algo más que hacer lo haremos aquí.
-            }
-        });
+    $.ajax({
+        type: verb,
+        url: url,
+        dataType: "json",
+        contentType: "application/json",
+        data: JSON.stringify(data),
+        success: function (data, status) {
+            vm.documentoPagoId(data.documentoPagoId);
+            documentoPagoId = data.documentoPagoId;
+            upload(a)
+            //returnUrl = returnUrl + data.documentoPagoId;
+            //window.open(returnUrl, '_self');
+
+        },
+        error: function (err) {
+            mensErrorAjax(err);
+            // si hay algo más que hacer lo haremos aquí.
+        }
+    });
 }
 
 function upload(a) {
     var files = $(a).get(0).files;
-        
-        // create a FormData object which will be sent as the data payload in the
-        // AJAX request
-        var formData = new FormData();
-        // loop through all the selected files and add them to the formData object
-        
-        var file = files[0];
-        var ext = file.name.split('.').pop().toLowerCase();
-        if(ext != "pdf") return mensError("No se permiten formatos diferentes a pdf.");
-        // add the files to formData object for the data payload
-        formData.append('uploads[]', file, vm.documentoPagoId() + "_" + file.name);
-            $.ajax({
-                url: '/api/upload/docpago/' + vm.documentoPagoId(),
-                type: 'POST',
-                data: formData,
-                processData: false,
-                contentType: false,
-                success: function (data) {
-                    filename = data;
-                    vm.pdf(filename);
-                    checkVisibility(filename);
-                },
-                xhr: function () {
-                    // create an XMLHttpRequest
-                    var xhr = new XMLHttpRequest();
-                    // listen to the 'progress' event
-                    xhr.upload.addEventListener('progress', function (evt) {
-                        if (evt.lengthComputable) {
-                            // calculate the percentage of upload completed
-                            var percentComplete = evt.loaded / evt.total;
-                            percentComplete = parseInt(percentComplete * 100);
-                            // update the Bootstrap progress bar with the new percentage
-                            $('.progress-bar').text(percentComplete + '%');
-                            $('.progress-bar').width(percentComplete + '%');
-                            // once the upload reaches 100%, set the progress bar text to done
-                            if (percentComplete === 100) {
-                                $('.progress-bar').html('Fichero subido');
-                            }
-                        }
-                    }, false);
-                    return xhr;
-                },
-                error: function (xhr, textStatus, errorThrwon) {
-                    var m = xhr.responseText;
-                    if (!m) m = "Error al cargar";
-                    mensError(m);
-                    return;
+
+    // create a FormData object which will be sent as the data payload in the
+    // AJAX request
+    var formData = new FormData();
+    // loop through all the selected files and add them to the formData object
+
+    var file = files[0];
+    var ext = file.name.split('.').pop().toLowerCase();
+    if (ext != "pdf") return mensError("No se permiten formatos diferentes a pdf.");
+    // add the files to formData object for the data payload
+    formData.append('uploads[]', file, vm.documentoPagoId() + "_" + file.name);
+    $.ajax({
+        url: '/api/upload/docpago/' + vm.documentoPagoId(),
+        type: 'POST',
+        data: formData,
+        processData: false,
+        contentType: false,
+        success: function (data) {
+            filename = data;
+            vm.pdf(filename);
+            checkVisibility(filename);
+        },
+        xhr: function () {
+            // create an XMLHttpRequest
+            var xhr = new XMLHttpRequest();
+            // listen to the 'progress' event
+            xhr.upload.addEventListener('progress', function (evt) {
+                if (evt.lengthComputable) {
+                    // calculate the percentage of upload completed
+                    var percentComplete = evt.loaded / evt.total;
+                    percentComplete = parseInt(percentComplete * 100);
+                    // update the Bootstrap progress bar with the new percentage
+                    $('.progress-bar').text(percentComplete + '%');
+                    $('.progress-bar').width(percentComplete + '%');
+                    // once the upload reaches 100%, set the progress bar text to done
+                    if (percentComplete === 100) {
+                        $('.progress-bar').html('Fichero subido');
+                    }
                 }
-            });
+            }, false);
+            return xhr;
+        },
+        error: function (xhr, textStatus, errorThrwon) {
+            var m = xhr.responseText;
+            if (!m) m = "Error al cargar";
+            mensError(m);
+            return;
+        }
+    });
 }
 
 function salir() {
-    var mf = function() {
+    var mf = function () {
         var url = "DocumentosPagoGeneral.html?ConservaFiltro=true";
         window.open(url, '_self');
     }
@@ -585,20 +585,20 @@ function initTablaFacturasAsociadas() {
     var buttonCommon = {
         exportOptions: {
             format: {
-                body: function ( data, row, column, node ) {
+                body: function (data, row, column, node) {
                     // Strip $ from salary column to make it numeric
-                    if(column === 5 || column === 6) {
+                    if (column === 5 || column === 6) {
                         //regresar = importe.toString().replace(/\./g,',');
                         var dato = numeroDbf(data);
                         console.log(dato);
                         return dato;
                     } else {
-                        if(column === 8) {
+                        if (column === 8) {
                             return "";
                         } else {
                             return data;
                         }
-    
+
                     }
                 }
             }
@@ -608,24 +608,24 @@ function initTablaFacturasAsociadas() {
         autoWidth: true,
         responsive: true,
         paging: false,
-       "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6'Br><'col-sm-6 col-xs-6 hidden-xs' 'f>r>" +
-        "t" +
-        "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-sm-6 col-xs-12'p>>",
+        "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6'Br><'col-sm-6 col-xs-6 hidden-xs' 'f>r>" +
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-sm-6 col-xs-12'p>>",
         buttons: [
-            'copy', 
-            'csv', 
-            $.extend( true, {}, buttonCommon, {
+            'copy',
+            'csv',
+            $.extend(true, {}, buttonCommon, {
                 extend: 'excel'
-            } ), 
+            }),
             {
-               
+
                 extend: 'pdf',
                 orientation: 'landscape',
                 pageSize: 'LEGAL'
-            }, 
+            },
             'print'
         ],
-        
+
         language: {
             processing: "Procesando...",
             info: "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
@@ -659,15 +659,15 @@ function initTablaFacturasAsociadas() {
             render: function (data, type, row) {
                 return moment(data).format('DD/MM/YYYY');
             }
-           
+
         },
         {
             data: "fechaRecepcionFactura",
             render: function (data, type, row) {
                 return moment(data).format('DD/MM/YYYY');
             }
-           
-        },{
+
+        }, {
             data: "total",
             className: "text-right",
             render: function (data, type, row) {
@@ -679,9 +679,9 @@ function initTablaFacturasAsociadas() {
             render: function (data, type, row) {
                 return numeral(data).format('0,0.00');
             }
-        },{
+        }, {
             data: "pdfFactura"
-        },  {
+        }, {
             data: "facproveId",
             render: function (data, type, row) {
                 var html = "";
@@ -696,8 +696,8 @@ function initTablaFacturasAsociadas() {
 
 
 function loadTablaFacturas(data) {
-    try{
-        if(data) {
+    try {
+        if (data) {
             if (data !== null && data.length === 0) {
                 data = null;
             }
@@ -708,13 +708,13 @@ function loadTablaFacturas(data) {
         dt.fnClearTable();
         dt.fnAddData(data);
         dt.fnDraw();
-    } catch(e) {
+    } catch (e) {
 
     }
 }
 
 function loadTablaAnticipos(data) {
-    if(data) {
+    if (data) {
         if (data !== null && data.length === 0) {
             data = null;
         }
@@ -769,22 +769,22 @@ function loadFormasPago() {
 
 function initTablaAsociarFacturas() {
     var tablaCarro = $('#dt_asociarFacturas').dataTable({
-        fnCreatedRow : 
-        function (nRow, aData, iDataIndex) {
-            //color para las facturas asociadas una vez
-            if(aData.num == 1) {
-                $(nRow).attr('style', 'background: #FFEF4B'); 
-            }
-            //contratos cerrados
-            if(aData.num > 1) {
-                $(nRow).attr('style', 'background: #D46A6A'); 
-            }
-        },
+        fnCreatedRow:
+            function (nRow, aData, iDataIndex) {
+                //color para las facturas asociadas una vez
+                if (aData.num == 1) {
+                    $(nRow).attr('style', 'background: #FFEF4B');
+                }
+                //contratos cerrados
+                if (aData.num > 1) {
+                    $(nRow).attr('style', 'background: #D46A6A');
+                }
+            },
         autoWidth: false,
         paging: false,
         "bDestroy": true,
 
-        
+
         language: {
             processing: "Procesando...",
             info: "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
@@ -820,11 +820,11 @@ function initTablaAsociarFacturas() {
             data: "emisorNombre"
         }, {
             data: "receptorNombre"
-        },  {
+        }, {
             data: "numeroFacturaProveedor"
-        },{
+        }, {
             data: "ref"
-        },{
+        }, {
             data: "proveedorNombre"
         }, {
             data: "fecha_recepcion",
@@ -869,7 +869,7 @@ function initTablaAsociarRegistros() {
             "width": "10%",
             "targets": 0
         }],
-       
+
         language: {
             processing: "Procesando...",
             info: "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
@@ -903,7 +903,7 @@ function initTablaAsociarRegistros() {
             }
         }, {
             data: "IdFicheroSEPA"
-        },{
+        }, {
             data: "fecha",
             render: function (data, type, row) {
                 return moment(data).format('DD/MM/YYYY');
@@ -919,7 +919,7 @@ function initTablaAsociarRegistros() {
         }, {
             data: "facturas",
             width: "5%"
-        },{
+        }, {
             data: "codigo",
             render: function (data, type, row) {
                 var bt2 = "<button class='btn btn-circle btn-success' onclick='editRegistro(" + data + ");' title='Editar registro' data-toggle='modal' data-target='#modalFacturasRegistros'> <i class='fa fa-edit fa-fw'></i> </button>";
@@ -944,7 +944,7 @@ function loadTablaAsociarFacturas(data) {
             $(field).attr('checked', true);
         }
         $(field).change(function () {
-            
+
             if (this.checked) {
                 var data = {
                     facprove: {
@@ -953,12 +953,12 @@ function loadTablaAsociarFacturas(data) {
                 };
                 datosArray.push(data)
             } else {
-                for(var i=0; i < datosArray.length; i++) {
-					if(datosArray[i].facprove.facproveId == v.facproveId){
-						datosArray.splice(i,1);//eliminamos un elemto del array y modificamops su tamaño
-						i = -1;//devolvemos el contador al principio para que vualva a inspeccionar desde el principio del array
-					}
-				}
+                for (var i = 0; i < datosArray.length; i++) {
+                    if (datosArray[i].facprove.facproveId == v.facproveId) {
+                        datosArray.splice(i, 1);//eliminamos un elemto del array y modificamops su tamaño
+                        i = -1;//devolvemos el contador al principio para que vualva a inspeccionar desde el principio del array
+                    }
+                }
             }
         });
     });
@@ -975,16 +975,16 @@ function loadTablaAsociarRegistros(data) {
     data.forEach(function (v) {
         var field = "#chk" + v.codigo;
         $(field).attr('checked', false);
-      
+
         $(field).change(function () {
             if (this.checked) {
                 datosArrayRegistros.push(v.codigo);
             } else {
-                for(var i=0; i < datosArrayRegistros.length; i++) {
-                    if(datosArrayRegistros[i] == v.codigo) {
-                        datosArrayRegistros.splice(i,1);//eliminamos un elemto del array y modificamops su tamaño
+                for (var i = 0; i < datosArrayRegistros.length; i++) {
+                    if (datosArrayRegistros[i] == v.codigo) {
+                        datosArrayRegistros.splice(i, 1);//eliminamos un elemto del array y modificamops su tamaño
                         break;
-                    } 
+                    }
                 }
             }
         });
@@ -996,97 +996,97 @@ function loadTablaAsociarRegistros(data) {
 function buscarAsociarFacturas() {
     datosArray = [];
     $('#dt_asociarFacturas').dataTable().fnClearTable();
-      //$('#dt_asociarFacturas').dataTable().fnDestroy();
-        //initTablaAsociarFacturas();
-        if (!datosOK2()) return;
-        var dFecha = moment(vm.dFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
-        var hFecha = moment(vm.hFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
-    
-        var departamentoId = 0;
-        if (vm.sdepartamentoId()) departamentoId = vm.sdepartamentoId();
-        var empresaId = 0;
-        if (vm.sempresaId()) empresaId = vm.sempresaId();
-        var formapagoId = 0;
-        if (vm.sformaPagoId()) formapagoId = vm.sformaPagoId();
-      
-        var url = myconfig.apiUrl + "/api/facturasProveedores/facturas/docpago/" + dFecha + "/" + hFecha
-        + "/" + empresaId 
-        + "/"  + departamentoId 
-        + "/"  + formapagoId 
+    //$('#dt_asociarFacturas').dataTable().fnDestroy();
+    //initTablaAsociarFacturas();
+    if (!datosOK2()) return;
+    var dFecha = moment(vm.dFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
+    var hFecha = moment(vm.hFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
+
+    var departamentoId = 0;
+    if (vm.sdepartamentoId()) departamentoId = vm.sdepartamentoId();
+    var empresaId = 0;
+    if (vm.sempresaId()) empresaId = vm.sempresaId();
+    var formapagoId = 0;
+    if (vm.sformaPagoId()) formapagoId = vm.sformaPagoId();
+
+    var url = myconfig.apiUrl + "/api/facturasProveedores/facturas/docpago/" + dFecha + "/" + hFecha
+        + "/" + empresaId
+        + "/" + departamentoId
+        + "/" + formapagoId
         + "/" + usuario.usuarioId;
-        $.ajax({
-            type: "GET",
-            url: url,
-            dataType: "json",
-            contentType: "application/json",
-            success: function (data, status) {
-                // mostramos el botén de alta
-                $('#checkMain').prop('checked', false);
-                if(data.length > 0) {
-                    $("#btnAceptarAsociarFacturas").show();
-                } else {
-                    mensAlerta("No se han encontrado registros");
-                    $("#btnAceptarAsociarFacturas").hide();
-                }
-                loadTablaAsociarFacturas(data);
-            },
-            error: function (err) {
-                mensErrorAjax(err);
-                // si hay algo más que hacer lo haremos aquí.
+    $.ajax({
+        type: "GET",
+        url: url,
+        dataType: "json",
+        contentType: "application/json",
+        success: function (data, status) {
+            // mostramos el botén de alta
+            $('#checkMain').prop('checked', false);
+            if (data.length > 0) {
+                $("#btnAceptarAsociarFacturas").show();
+            } else {
+                mensAlerta("No se han encontrado registros");
+                $("#btnAceptarAsociarFacturas").hide();
             }
-        });
+            loadTablaAsociarFacturas(data);
+        },
+        error: function (err) {
+            mensErrorAjax(err);
+            // si hay algo más que hacer lo haremos aquí.
+        }
+    });
 }
 
 function buscarAsociarRegistros() {
     datosArrayRegistros = []
     $('#dt_asociarRegistros').dataTable().fnClearTable();
-      //$('#dt_asociarFacturas').dataTable().fnDestroy();
-        //initTablaAsociarFacturas();
-        if (!datosOK3()) return;
-        var dFecha = moment(vm.dFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
-        var hFecha = moment(vm.hFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
-    
-    
-        var empresaId = 0;
-        if (vm.sempresaId()) empresaId = vm.sempresaId();
-      
-        var url = myconfig.apiUrl + "/api/documentos_pago/buscar/registros/" + dFecha + "/" + hFecha + "/" + empresaId 
-     
-        $.ajax({
-            type: "GET",
-            url: url,
-            dataType: "json",
-            contentType: "application/json",
-            success: function (data, status) {
-                // mostramos el botó de alta
-                if(data.length > 0) {
-                    $("#btnAceptarAsociarRegistros").show();
-                } else {
-                    mensAlerta("No se han encontrado registros");
-                    $("#btnAceptarAsociarRegistros").hide();
-                }
-                $('#checkMainRegistros').prop('checked', false);
-                loadTablaAsociarRegistros(data);
-            },
-            error: function (err) {
-                mensErrorAjax(err);
-                // si hay algo más que hacer lo haremos aquí.
+    //$('#dt_asociarFacturas').dataTable().fnDestroy();
+    //initTablaAsociarFacturas();
+    if (!datosOK3()) return;
+    var dFecha = moment(vm.dFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
+    var hFecha = moment(vm.hFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
+
+
+    var empresaId = 0;
+    if (vm.sempresaId()) empresaId = vm.sempresaId();
+
+    var url = myconfig.apiUrl + "/api/documentos_pago/buscar/registros/" + dFecha + "/" + hFecha + "/" + empresaId
+
+    $.ajax({
+        type: "GET",
+        url: url,
+        dataType: "json",
+        contentType: "application/json",
+        success: function (data, status) {
+            // mostramos el botó de alta
+            if (data.length > 0) {
+                $("#btnAceptarAsociarRegistros").show();
+            } else {
+                mensAlerta("No se han encontrado registros");
+                $("#btnAceptarAsociarRegistros").hide();
             }
-        });
+            $('#checkMainRegistros').prop('checked', false);
+            loadTablaAsociarRegistros(data);
+        },
+        error: function (err) {
+            mensErrorAjax(err);
+            // si hay algo más que hacer lo haremos aquí.
+        }
+    });
 }
 
 
 function aceptarAsociarFacturas() {
     $('#btnAceptarAsociarFacturas').prop('disabled', true);
-    var data = 
+    var data =
     {
-        docfac: 
+        docfac:
         {
             documentoPagoId: documentoPagoId
         },
         datosArray: datosArray
     }
-  
+
     $.ajax({
         type: "POST",
         url: myconfig.apiUrl + "/api/documentos_pago/facturas",
@@ -1094,12 +1094,12 @@ function aceptarAsociarFacturas() {
         contentType: "application/json",
         data: JSON.stringify(data),
         success: function (data, status) {
-            if(!data) {
+            if (!data) {
                 mensAlerta("No se han obtenido registros.");
                 $('#btnAceptarAsociarFacturas').prop('disabled', false);
                 return;
             }
-          
+
             mensNormal("Se han asociado las facturas correctamente.");
             $('#btnAceptarAsociarFacturas').prop('disabled', false);
             $('#modalAsociarFacturas').modal('hide');
@@ -1109,14 +1109,14 @@ function aceptarAsociarFacturas() {
                 dataType: "json",
                 contentType: "application/json",
                 data: JSON.stringify(data),
-                success: function(data, status) {
+                success: function (data, status) {
                     // hay que mostrarlo en la zona de datos
                     loadData(data);
                 },
                 error: function (err) {
-                        mensErrorAjax(err);
-                        // si hay algo más que hacer lo haremos aquí.
-                    }
+                    mensErrorAjax(err);
+                    // si hay algo más que hacer lo haremos aquí.
+                }
             });
         },
         error: function (err) {
@@ -1137,7 +1137,7 @@ function confirmarAsociarRegistros() {
     }, function (ButtonPressed) {
         if (ButtonPressed === "Asociar registros") {
             aceptarAsociarRegistros();
-           }
+        }
         if (ButtonPressed === "Cancelar") {
             // no hacemos nada (no quiere borrar)
         }
@@ -1155,7 +1155,7 @@ function confirmarAsociarFacturas() {
     }, function (ButtonPressed) {
         if (ButtonPressed === "Asociar facturas") {
             aceptarAsociarFacturas();
-           }
+        }
         if (ButtonPressed === "Cancelar") {
             // no hacemos nada (no quiere borrar)
         }
@@ -1165,17 +1165,17 @@ function confirmarAsociarFacturas() {
 
 function aceptarAsociarRegistros() {
     var claves = procesaClavesTransferencias(null);
-    if(claves.length == 0) return mensAlerta("No se han obtenido registros");
+    if (claves.length == 0) return mensAlerta("No se han obtenido registros");
     var dFecha = moment(vm.dFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
     var hFecha = moment(vm.hFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
 
-   
+
     var empresaId = 0;
     if (vm.sempresaId()) empresaId = vm.sempresaId();
-   
-    var data = 
+
+    var data =
     {
-        docfac: 
+        docfac:
         {
             dFecha: dFecha,
             hFecha: hFecha,
@@ -1184,7 +1184,7 @@ function aceptarAsociarRegistros() {
             claves: claves
         }
     }
-  
+
     $.ajax({
         type: "POST",
         url: myconfig.apiUrl + "/api/documentos_pago/registros",
@@ -1192,7 +1192,7 @@ function aceptarAsociarRegistros() {
         contentType: "application/json",
         data: JSON.stringify(data),
         success: function (data, status) {
-            if(data == 0) {
+            if (data == 0) {
                 mensAlerta("No se ha asociado nada, revise que las facturas no se encuentren ya vinculadas.");
                 claves = [];
             } else {
@@ -1206,14 +1206,14 @@ function aceptarAsociarRegistros() {
                 dataType: "json",
                 contentType: "application/json",
                 data: JSON.stringify(data),
-                success: function(data, status) {
+                success: function (data, status) {
                     // hay que mostrarlo en la zona de datos
                     loadData(data);
                 },
-                                error: function (err) {
-                        mensErrorAjax(err);
-                        // si hay algo más que hacer lo haremos aquí.
-                    }
+                error: function (err) {
+                    mensErrorAjax(err);
+                    // si hay algo más que hacer lo haremos aquí.
+                }
             });
         },
         error: function (err) {
@@ -1227,7 +1227,7 @@ function aceptarAsociarRegistros() {
 function procesaClavesTransferencias(cod) {
     var arr = [];
     var c = datosArrayRegistros;
-    if(cod) {
+    if (cod) {
         c = [];
         cod = cod.toString();
         c.push(cod);
@@ -1277,17 +1277,17 @@ function limpiarModal() {
 
 function updateAll(opcion) {
     var tb = $('#dt_asociarFacturas').dataTable().api();
-    var datos = tb.rows( {page:'current'} ).data();
+    var datos = tb.rows({ page: 'current' }).data();
     datosArray = [];
-    if(opcion) {
-        if(datos) {
-            for( var i = 0; i < datos.length; i++) {
-                    var data = {
-                        facprove: {
-                            facproveId: datos[i].facproveId,
-                        }
-                    };
-                    datosArray.push(data)        
+    if (opcion) {
+        if (datos) {
+            for (var i = 0; i < datos.length; i++) {
+                var data = {
+                    facprove: {
+                        facproveId: datos[i].facproveId,
+                    }
+                };
+                datosArray.push(data)
             }
         }
     }
@@ -1296,38 +1296,38 @@ function updateAll(opcion) {
 function updateAllRegistros(opcion) {
     datosArrayRegistros = [];
     var tb = $('#dt_asociarRegistros').dataTable().api();
-    var datos = tb.rows( {page:'current'} ).data();
-    if(datos) {
-        if(opcion) {
-            for( var i = 0; i < datos.length; i++) {
+    var datos = tb.rows({ page: 'current' }).data();
+    if (datos) {
+        if (opcion) {
+            for (var i = 0; i < datos.length; i++) {
                 datosArrayRegistros.push(datos[i].codigo);
             }
-        } 
-       
+        }
+
     }
 }
 
 function updateAllRegistrosAnt(opcion) {
     datosArrayRegistrosAnt = [];
     var tb = $('#dt_asociarRegistrosAnt').dataTable().api();
-    var datos = tb.rows( {page:'current'} ).data();
-    if(datos) {
-        if(opcion) {
-            for( var i = 0; i < datos.length; i++) {
+    var datos = tb.rows({ page: 'current' }).data();
+    if (datos) {
+        if (opcion) {
+            for (var i = 0; i < datos.length; i++) {
                 datosArrayRegistrosAnt.push(datos[i].codigo);
             }
-        } 
-       
+        }
+
     }
 }
 
 function updateAllAnt(opcion) {
     var tb = $('#dt_asociarAnticipos').dataTable().api();
-    var datos = tb.rows( {page:'current'} ).data();
-     datosArrayAnt = [];
-    if(opcion) {
-        if(datos) {
-            for( var i = 0; i < datos.length; i++) {
+    var datos = tb.rows({ page: 'current' }).data();
+    datosArrayAnt = [];
+    if (opcion) {
+        if (datos) {
+            for (var i = 0; i < datos.length; i++) {
                 var data = {
                     antprove: {
                         antproveId: datos[i].antproveId
@@ -1350,7 +1350,7 @@ function initTablaFacturasRegistros() {
             "width": "10%",
             "targets": 0
         }],
-        
+
         language: {
             processing: "Procesando...",
             info: "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
@@ -1383,9 +1383,9 @@ function initTablaFacturasRegistros() {
             data: "emisorNombre"
         }, {
             data: "receptorNombre"
-        },  {
+        }, {
             data: "numeroFacturaProveedor"
-        },{
+        }, {
             data: "ref"
         }, {
             data: "fecha",
@@ -1416,26 +1416,26 @@ function editRegistro(codigo) {
     var cod = claves[0].nrodocum
     var anyo = claves[0].anyodocum
     $.ajax({
-     type: "GET",
-     url: myconfig.apiUrl + "/api/documentos_pago/registro/" + cod + "/" + anyo + "/" + empresaId,
-     dataType: "json",
-     contentType: "application/json",
-     data: null,
-     success: function (data, status) {
-         if(data) {
-            loadTablaFacturasRegistros(data)
-             return;
-         }
-         mensNormal("No se han encontrado registros.")
-         
-     },
-     error: function (err) {
-         mensErrorAjax(err);
-         // si hay algo más que hacer lo haremos aquí.
-     }
- });
- }
- 
+        type: "GET",
+        url: myconfig.apiUrl + "/api/documentos_pago/registro/" + cod + "/" + anyo + "/" + empresaId,
+        dataType: "json",
+        contentType: "application/json",
+        data: null,
+        success: function (data, status) {
+            if (data) {
+                loadTablaFacturasRegistros(data)
+                return;
+            }
+            mensNormal("No se han encontrado registros.")
+
+        },
+        error: function (err) {
+            mensErrorAjax(err);
+            // si hay algo más que hacer lo haremos aquí.
+        }
+    });
+}
+
 
 
 function loadTablaFacturasRegistros(data) {
@@ -1453,52 +1453,118 @@ function loadTablaFacturasRegistros(data) {
 //funciones de la pestaña de facturas en PDF
 
 function loadDoc(filename) {
-    llamadaAjax('GET', "/api/parametros/0", null, function (err, data) {
-        if (err) return;
-        var p = data
-        var ext = filename.split('.').pop().toLowerCase();
-        if (ext == "pdf" || ext == "jpg" || ext == "png" || ext == "gif") {
-            // see it in container
-            var url = p.raiz_url_server + "docpago/" + filename;
-            if (ext == "pdf") {
-                // <iframe src="" width="100%" height="600px"></iframe>
-                $("#docContainer").html('<iframe src="' + url + '"frameborder="0" width="100%" height="600px"></iframe>');
-            } else {
-                // .html("<img src=' + this.href + '>");
-                $("#docContainer").html('<img src="' + url + '" width="100%">');;
+
+    $("#docContainer").empty();
+    $("#msgContainer").empty();
+
+    if (!filename) return;
+
+    var ext = filename.split('.').pop().toLowerCase();
+
+    if (ext !== "pdf" &&
+        ext !== "jpg" &&
+        ext !== "png" &&
+        ext !== "gif") {
+
+        $("#msgContainer").text('Vista previa no disponible');
+        return;
+    }
+
+    var usuarioSesion = recuperarUsuario();
+
+    if (!usuarioSesion || !usuarioSesion.tokenSesion) {
+
+        $("#msgContainer").text(
+            'Debe iniciar sesión nuevamente para visualizar el documento'
+        );
+
+        return;
+    }
+
+    $("#msgContainer").text('Cargando documento...');
+
+    $.ajax({
+
+        type: "GET",
+
+        url: myconfig.apiUrl +
+            "/api/documentos_pago/url/pdf/" +
+            vm.documentoPagoId(),
+
+        dataType: "json",
+
+        cache: false,
+
+        headers: {
+            Authorization: 'Bearer ' + usuarioSesion.tokenSesion
+        },
+
+        success: function (data) {
+
+            if (!data || !data.url || data.filename !== filename) {
+
+                $("#msgContainer").text(
+                    'No se ha podido obtener el archivo solicitado'
+                );
+
+                return;
             }
-            $("#msgContainer").html('');
-        } else {
-            $("#msgContainer").html('Vista previa no dispònible');
-            $("#docContainer").html('');
+
+            if (ext === "pdf") {
+
+                var iframe = $('<iframe>', {
+                    src: data.url,
+                    frameborder: 0,
+                    width: '100%',
+                    height: '600px'
+                });
+
+                $("#docContainer").empty().append(iframe);
+
+            } else {
+
+                var imagen = $('<img>', {
+                    src: data.url,
+                    width: '100%'
+                });
+
+                $("#docContainer").empty().append(imagen);
+            }
+
+            $("#msgContainer").empty();
+        },
+
+        error: function (err) {
+
+            $("#docContainer").empty();
+
+            if (err.status === 401) {
+
+                $("#msgContainer").text(
+                    'La sesión ha caducado. Debe iniciar sesión nuevamente.'
+                );
+
+                return;
+            }
+
+            if (err.status === 403) {
+
+                $("#msgContainer").text(
+                    'No tiene permisos para visualizar el documento.'
+                );
+
+                return;
+            }
+
+            $("#msgContainer").text(
+                'No se ha podido cargar el documento.'
+            );
         }
     });
-   
 }
 
-
 function checkVisibility(filename) {
-    llamadaAjax('GET', "/api/parametros/0", null, function (err, data) {
-        if (err) return;
-        var p = data
-        var ext = filename.split('.').pop().toLowerCase();
-        if (ext == "pdf" || ext == "jpg" || ext == "png" || ext == "gif") {
-            // see it in container
-            var url = p.raiz_url_server + "docpago/" + filename;
-            if (ext == "pdf") {
-                // <iframe src="" width="100%" height="600px"></iframe>
-                $("#docContainer").html('<iframe src="' + url + '"frameborder="0" width="100%" height="600px"></iframe>');
-            } else {
-                // .html("<img src=' + this.href + '>");
-                $("#docContainer").html('<img src="' + url + '" width="100%">');;
-            }
-            $("#msgContainer").html('');
-        } else {
-            $("#msgContainer").html('Vista previa no dispònible');
-            $("#docContainer").html('');
-        }
-    });
-   
+    loadDoc(filename);
 }
 
 
@@ -1507,14 +1573,14 @@ function editFactura(id) {
     //primero comprobamos si el anticipo es de colaborador o no para redirigir a la vista correspondiente
     llamadaAjax("GET", "/api/facturasProveedores/" + id, null, function (err, data) {
         if (err) return;
-        if(data.esColaborador) url = "FacturaColaboradorDetalle.html?facproveId=" + id;
+        if (data.esColaborador) url = "FacturaColaboradorDetalle.html?facproveId=" + id;
         window.open(url, '_blank');
-    });   
+    });
 }
 
 
 function desvinculaFactura(id) {
-    var arr = [ {
+    var arr = [{
         documentoPagoId: documentoPagoId,
         facproveId: id
     }];
@@ -1526,16 +1592,16 @@ function desvinculaFactura(id) {
         data: JSON.stringify(arr),
         success: function (data, status) {
             //buscamos ahora los datos para refrescar
-            
+
             $.ajax({
                 type: "GET",
                 url: myconfig.apiUrl + "/api/documentos_pago/" + documentoPagoId,
                 dataType: "json",
                 contentType: "application/json",
                 data: null,
-                success: function(data, status) {
+                success: function (data, status) {
                     // hay que mostrarlo en la zona de datos
-                    if(data.facturas) {
+                    if (data.facturas) {
                         vm.facturas(data.facturas);
                         vm.anticipos(data.anticipos);
                         loadTablaFacturas(data.facturas);
@@ -1545,12 +1611,12 @@ function desvinculaFactura(id) {
                     vm.anticipos([]);
                     loadTablaFacturas([])
                 },
-                                error: function (err) {
-                        mensErrorAjax(err);
-                        // si hay algo más que hacer lo haremos aquí.
-                    }
+                error: function (err) {
+                    mensErrorAjax(err);
+                    // si hay algo más que hacer lo haremos aquí.
+                }
             });
-           
+
         },
         error: function (err) {
             mensErrorAjax(err);
@@ -1560,14 +1626,14 @@ function desvinculaFactura(id) {
 }
 
 function desvinculaFacturas() {
-     // mensaje de confirmación
-     var mens = "¿Desea borrar todos los registros?. Esta acción no se podrá deshacer";
-     $.SmartMessageBox({
-         title: "<i class='fa fa-info'></i> Mensaje",
-         content: mens,
-         buttons: '[Cancelar][Borrar registros]'
-     }, function (ButtonPressed) {
-         if (ButtonPressed === "Borrar registros") {
+    // mensaje de confirmación
+    var mens = "¿Desea borrar todos los registros?. Esta acción no se podrá deshacer";
+    $.SmartMessageBox({
+        title: "<i class='fa fa-info'></i> Mensaje",
+        content: mens,
+        buttons: '[Cancelar][Borrar registros]'
+    }, function (ButtonPressed) {
+        if (ButtonPressed === "Borrar registros") {
             var arr = vm.facturas();
             arr.forEach(e => {
                 e.documentoPagoId = documentoPagoId;
@@ -1580,43 +1646,43 @@ function desvinculaFacturas() {
                 data: JSON.stringify(arr),
                 success: function (data, status) {
                     //buscamos ahora los datos para refrescar
-                    
+
                     $.ajax({
                         type: "GET",
                         url: myconfig.apiUrl + "/api/documentos_pago/" + documentoPagoId,
                         dataType: "json",
                         contentType: "application/json",
                         data: null,
-                        success: function(data, status) {
+                        success: function (data, status) {
                             // hay que mostrarlo en la zona de datos
-                            if(data.facturas) {
+                            if (data.facturas) {
                                 loadTablaFacturas(data.facturas);
                                 return;
                             }
                             vm.facturas([]);
                             loadTablaFacturas([])
                         },
-                                        error: function (err) {
-                                mensErrorAjax(err);
-                                // si hay algo más que hacer lo haremos aquí.
-                            }
+                        error: function (err) {
+                            mensErrorAjax(err);
+                            // si hay algo más que hacer lo haremos aquí.
+                        }
                     });
-                   
+
                 },
                 error: function (err) {
                     mensErrorAjax(err);
                     // si hay algo más que hacer lo haremos aquí.
                 }
             });
-            }
-         if (ButtonPressed === "Cancelar") {
-             // no hacemos nada (no quiere borrar)
-         }
-     });
+        }
+        if (ButtonPressed === "Cancelar") {
+            // no hacemos nada (no quiere borrar)
+        }
+    });
 }
 
 function cierraModal() {
-    $('#modalFacturasRegistros').modal('hide'); 
+    $('#modalFacturasRegistros').modal('hide');
 }
 
 //funciones relacionadas con los anticipos
@@ -1625,20 +1691,20 @@ function initTablaAnticipoasAsociados() {
     var buttonCommon = {
         exportOptions: {
             format: {
-                body: function ( data, row, column, node ) {
+                body: function (data, row, column, node) {
                     // Strip $ from salary column to make it numeric
-                    if(column === 3 || column === 4) {
+                    if (column === 3 || column === 4) {
                         //regresar = importe.toString().replace(/\./g,',');
                         var dato = numeroDbf(data);
                         console.log(dato);
                         return dato;
                     } else {
-                        if(column === 5) {
+                        if (column === 5) {
                             return "";
                         } else {
                             return data;
                         }
-    
+
                     }
                 }
             }
@@ -1649,22 +1715,22 @@ function initTablaAnticipoasAsociados() {
         responsive: true,
         paging: false,
         "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6'Br><'col-sm-6 col-xs-6 hidden-xs' 'f>r>" +
-         "t" +
-         "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-sm-6 col-xs-12'p>>",
-         buttons: [
-             'copy', 
-             'csv', 
-             $.extend( true, {}, buttonCommon, {
-                 extend: 'excel'
-             } ), 
-             {
-                
-                 extend: 'pdf',
-                 orientation: 'landscape',
-                 pageSize: 'LEGAL'
-             }, 
-             'print'
-         ],
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-sm-6 col-xs-12'p>>",
+        buttons: [
+            'copy',
+            'csv',
+            $.extend(true, {}, buttonCommon, {
+                extend: 'excel'
+            }),
+            {
+
+                extend: 'pdf',
+                orientation: 'landscape',
+                pageSize: 'LEGAL'
+            },
+            'print'
+        ],
         language: {
             processing: "Procesando...",
             info: "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
@@ -1688,15 +1754,15 @@ function initTablaAnticipoasAsociados() {
         data: dataFacturasAsociadas,
         columns: [{
             data: "numeroAnticipoProveedor"
-        },{
+        }, {
             data: "proveedorNombreAnticipo"
         }, {
             data: "fechaAnticipo",
             render: function (data, type, row) {
                 return moment(data).format('DD/MM/YYYY');
             }
-           
-        },{
+
+        }, {
             data: "totalAnticipo",
             className: "text-right",
             render: function (data, type, row) {
@@ -1741,7 +1807,7 @@ function initTablaAsociarRegistrosAnt() {
             "width": "10%",
             "targets": 0
         }],
-       
+
         language: {
             processing: "Procesando...",
             info: "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
@@ -1775,7 +1841,7 @@ function initTablaAsociarRegistrosAnt() {
             }
         }, {
             data: "IdFicheroSEPA"
-        },{
+        }, {
             data: "fecha",
             render: function (data, type, row) {
                 return moment(data).format('DD/MM/YYYY');
@@ -1791,7 +1857,7 @@ function initTablaAsociarRegistrosAnt() {
         }, {
             data: "facturas",
             width: "5%"
-        },{
+        }, {
             data: "codigo",
             render: function (data, type, row) {
                 var bt2 = "<button class='btn btn-circle btn-success' onclick='editRegistroAnt(" + data + ");' title='Editar registro' data-toggle='modal' data-target='#modalAnticiposRegistros'> <i class='fa fa-edit fa-fw'></i> </button>";
@@ -1813,16 +1879,16 @@ function loadTablaAsociarRegistrosAnt(data) {
     data.forEach(function (v) {
         var field = "#chk" + v.codigo;
         $(field).attr('checked', false);
-      
+
         $(field).change(function () {
             if (this.checked) {
                 datosArrayRegistrosAnt.push(v.codigo);
             } else {
-                for(var i=0; i < datosArrayRegistrosAnt.length; i++) {
-                    if(datosArrayRegistrosAnt[i] == v.codigo) {
-                        datosArrayRegistrosAnt.splice(i,1);//eliminamos un elemto del array y modificamops su tamaño
+                for (var i = 0; i < datosArrayRegistrosAnt.length; i++) {
+                    if (datosArrayRegistrosAnt[i] == v.codigo) {
+                        datosArrayRegistrosAnt.splice(i, 1);//eliminamos un elemto del array y modificamops su tamaño
                         break;
-                    } 
+                    }
                 }
             }
         });
@@ -1839,7 +1905,7 @@ function confirmarAsociarRegistrosAnt() {
     }, function (ButtonPressed) {
         if (ButtonPressed === "Asociar registros") {
             aceptarAsociarRegistrosAnt();
-           }
+        }
         if (ButtonPressed === "Cancelar") {
             // no hacemos nada (no quiere borrar)
         }
@@ -1850,53 +1916,53 @@ function confirmarAsociarRegistrosAnt() {
 function buscarAsociarRegistrosAnt() {
     datosArrayRegistrosAnt = [];
     $('#dt_asociarRegistrosAnt').dataTable().fnClearTable();
-      //$('#dt_asociarFacturas').dataTable().fnDestroy();
-        //initTablaAsociarFacturas();
-        if (!datosOK4()) return;
-        var dFecha = moment(vm.dFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
-        var hFecha = moment(vm.hFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
-    
-    
-        var empresaId = 0;
-        if (vm.sempresaId()) empresaId = vm.sempresaId();
-      
-        var url = myconfig.apiUrl + "/api/documentos_pago/buscar/registros/anticipos/" + dFecha + "/" + hFecha + "/" + empresaId 
-     
-        $.ajax({
-            type: "GET",
-            url: url,
-            dataType: "json",
-            contentType: "application/json",
-            success: function (data, status) {
-                // mostramos el botó de alta
-                if(data.length > 0) {
-                    $("#btnAceptarAsociarRegistrosAnt").show();
-                } else {
-                    mensAlerta("No se han encontrado registros");
-                    $("#btnAceptarAsociarRegistrosAnt").hide();
-                }
-                loadTablaAsociarRegistrosAnt(data);
-            },
-            error: function (err) {
-                mensErrorAjax(err);
-                // si hay algo más que hacer lo haremos aquí.
+    //$('#dt_asociarFacturas').dataTable().fnDestroy();
+    //initTablaAsociarFacturas();
+    if (!datosOK4()) return;
+    var dFecha = moment(vm.dFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
+    var hFecha = moment(vm.hFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
+
+
+    var empresaId = 0;
+    if (vm.sempresaId()) empresaId = vm.sempresaId();
+
+    var url = myconfig.apiUrl + "/api/documentos_pago/buscar/registros/anticipos/" + dFecha + "/" + hFecha + "/" + empresaId
+
+    $.ajax({
+        type: "GET",
+        url: url,
+        dataType: "json",
+        contentType: "application/json",
+        success: function (data, status) {
+            // mostramos el botó de alta
+            if (data.length > 0) {
+                $("#btnAceptarAsociarRegistrosAnt").show();
+            } else {
+                mensAlerta("No se han encontrado registros");
+                $("#btnAceptarAsociarRegistrosAnt").hide();
             }
-        });
+            loadTablaAsociarRegistrosAnt(data);
+        },
+        error: function (err) {
+            mensErrorAjax(err);
+            // si hay algo más que hacer lo haremos aquí.
+        }
+    });
 }
 
 function aceptarAsociarRegistrosAnt() {
     var claves = procesaClavesTransferenciasAnt(null);
-    if(claves.length == 0) return mensAlerta("No se han obtenido registros");
+    if (claves.length == 0) return mensAlerta("No se han obtenido registros");
     var dFecha = moment(vm.dFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
     var hFecha = moment(vm.hFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
 
-   
+
     var empresaId = 0;
     if (vm.sempresaId()) empresaId = vm.sempresaId();
-   
-    var data = 
+
+    var data =
     {
-        docfac: 
+        docfac:
         {
             dFecha: dFecha,
             hFecha: hFecha,
@@ -1905,7 +1971,7 @@ function aceptarAsociarRegistrosAnt() {
             claves: claves
         }
     }
-  
+
     $.ajax({
         type: "POST",
         url: myconfig.apiUrl + "/api/documentos_pago/registros/anticipos",
@@ -1913,7 +1979,7 @@ function aceptarAsociarRegistrosAnt() {
         contentType: "application/json",
         data: JSON.stringify(data),
         success: function (data, status) {
-            if(data == 0) {
+            if (data == 0) {
                 mensAlerta("No se ha asociado nada, revise que los anticipos no se encuentren ya vinculados.");
                 claves = [];
             } else {
@@ -1927,14 +1993,14 @@ function aceptarAsociarRegistrosAnt() {
                 dataType: "json",
                 contentType: "application/json",
                 data: JSON.stringify(data),
-                success: function(data, status) {
+                success: function (data, status) {
                     // hay que mostrarlo en la zona de datos
                     loadData(data);
                 },
-                                error: function (err) {
-                        mensErrorAjax(err);
-                        // si hay algo más que hacer lo haremos aquí.
-                    }
+                error: function (err) {
+                    mensErrorAjax(err);
+                    // si hay algo más que hacer lo haremos aquí.
+                }
             });
         },
         error: function (err) {
@@ -1950,27 +2016,27 @@ function editRegistroAnt(codigo) {
     var cod = claves[0].nrodocum
     var anyo = claves[0].anyodocum
     $.ajax({
-     type: "GET",
-     url: myconfig.apiUrl + "/api/documentos_pago/registro/anticipo/" + cod + "/" + anyo + "/" + empresaId,
-     dataType: "json",
-     contentType: "application/json",
-     data: null,
-     success: function (data, status) {
-         if(data) {
-            loadTablaAnticiposRegistros(data)
-             return;
-         }
-         mensNormal("No se han encontrado registros.")
-         
-     },
-     error: function (err) {
-         mensErrorAjax(err);
-         // si hay algo más que hacer lo haremos aquí.
-     }
-    });
- }
+        type: "GET",
+        url: myconfig.apiUrl + "/api/documentos_pago/registro/anticipo/" + cod + "/" + anyo + "/" + empresaId,
+        dataType: "json",
+        contentType: "application/json",
+        data: null,
+        success: function (data, status) {
+            if (data) {
+                loadTablaAnticiposRegistros(data)
+                return;
+            }
+            mensNormal("No se han encontrado registros.")
 
- function initTablaAnticiposRegistros() {
+        },
+        error: function (err) {
+            mensErrorAjax(err);
+            // si hay algo más que hacer lo haremos aquí.
+        }
+    });
+}
+
+function initTablaAnticiposRegistros() {
     var tablaCarro = $('#dt_anticiposRegistros').dataTable({
         autoWidth: true,
         paging: false,
@@ -1979,7 +2045,7 @@ function editRegistroAnt(codigo) {
             "width": "10%",
             "targets": 0
         }],
-       
+
         language: {
             processing: "Procesando...",
             info: "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
@@ -2012,7 +2078,7 @@ function editRegistroAnt(codigo) {
             data: "emisorNombre"
         }, {
             data: "receptorNombre"
-        },  {
+        }, {
             data: "numeroAnticipoProveedor"
         }, {
             data: "fecha",
@@ -2048,7 +2114,7 @@ function loadTablaAnticiposRegistros(data) {
 }
 
 function desvinculaAnticipo(id) {
-    var arr = [ {
+    var arr = [{
         documentoPagoId: documentoPagoId,
         antproveId: id
     }];
@@ -2060,16 +2126,16 @@ function desvinculaAnticipo(id) {
         data: JSON.stringify(arr),
         success: function (data, status) {
             //buscamos ahora los datos para refrescar
-            
+
             $.ajax({
                 type: "GET",
                 url: myconfig.apiUrl + "/api/documentos_pago/" + documentoPagoId,
                 dataType: "json",
                 contentType: "application/json",
                 data: null,
-                success: function(data, status) {
+                success: function (data, status) {
                     // hay que mostrarlo en la zona de datos
-                    if(data.anticipos) {
+                    if (data.anticipos) {
                         vm.anticipos(data.anticipos);
                         loadTablaAnticipos(data.anticipos);
                         return;
@@ -2078,12 +2144,12 @@ function desvinculaAnticipo(id) {
                     vm.anticipos([]);
                     loadTablaAnticipos([])
                 },
-                                error: function (err) {
-                        mensErrorAjax(err);
-                        // si hay algo más que hacer lo haremos aquí.
-                    }
+                error: function (err) {
+                    mensErrorAjax(err);
+                    // si hay algo más que hacer lo haremos aquí.
+                }
             });
-           
+
         },
         error: function (err) {
             mensErrorAjax(err);
@@ -2093,14 +2159,14 @@ function desvinculaAnticipo(id) {
 }
 
 function desvinculaAnticipos() {
-     // mensaje de confirmación
-     var mens = "¿Desea desasociar todos los registros?. Esta acción no se podrá deshacer";
-     $.SmartMessageBox({
-         title: "<i class='fa fa-info'></i> Mensaje",
-         content: mens,
-         buttons: '[Cancelar][Borrar registros]'
-     }, function (ButtonPressed) {
-         if (ButtonPressed === "Borrar registros") {
+    // mensaje de confirmación
+    var mens = "¿Desea desasociar todos los registros?. Esta acción no se podrá deshacer";
+    $.SmartMessageBox({
+        title: "<i class='fa fa-info'></i> Mensaje",
+        content: mens,
+        buttons: '[Cancelar][Borrar registros]'
+    }, function (ButtonPressed) {
+        if (ButtonPressed === "Borrar registros") {
             var arr = vm.anticipos();
             arr.forEach(e => {
                 e.documentoPagoId = documentoPagoId;
@@ -2113,28 +2179,28 @@ function desvinculaAnticipos() {
                 data: JSON.stringify(arr),
                 success: function (data, status) {
                     //buscamos ahora los datos para refrescar
-                    
+
                     $.ajax({
                         type: "GET",
                         url: myconfig.apiUrl + "/api/documentos_pago/" + documentoPagoId,
                         dataType: "json",
                         contentType: "application/json",
                         data: null,
-                        success: function(data, status) {
+                        success: function (data, status) {
                             // hay que mostrarlo en la zona de datos
-                            if(data.anticipos) {
+                            if (data.anticipos) {
                                 loadTablaAnticipos(data.anticipos);
                                 return;
                             }
                             vm.anticipos([]);
                             loadTablaAnticipos([])
                         },
-                                        error: function (err) {
-                                mensErrorAjax(err);
-                                // si hay algo más que hacer lo haremos aquí.
-                            }
+                        error: function (err) {
+                            mensErrorAjax(err);
+                            // si hay algo más que hacer lo haremos aquí.
+                        }
                     });
-                   
+
                 },
                 error: function (err) {
                     mensErrorAjax(err);
@@ -2151,7 +2217,7 @@ function desvinculaAnticipos() {
 function procesaClavesTransferenciasAnt(cod) {
     var arr = [];
     var c = datosArrayRegistrosAnt;
-    if(cod) {
+    if (cod) {
         c = [];
         cod = cod.toString();
         c.push(cod);
@@ -2172,7 +2238,7 @@ function procesaClavesTransferenciasAnt(cod) {
 }
 
 function cierraModalAnt() {
-    $('#modalAnticiposRegistros').modal('hide'); 
+    $('#modalAnticiposRegistros').modal('hide');
 }
 
 function initTablaAsociarAnticipos() {
@@ -2184,7 +2250,7 @@ function initTablaAsociarAnticipos() {
             "width": "10%",
             "targets": 0
         }],
-       
+
         language: {
             processing: "Procesando...",
             info: "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
@@ -2220,7 +2286,7 @@ function initTablaAsociarAnticipos() {
             data: "emisorNombre"
         }, {
             data: "receptorNombre"
-        },  {
+        }, {
             data: "numeroAnticipoProveedor"
         }, {
             data: "fecha",
@@ -2256,46 +2322,46 @@ function initTablaAsociarAnticipos() {
 function buscarAsociarAnticipos() {
     $('#dt_asociarAnticipos').dataTable().fnClearTable();
     datosArrayAnt = [];
-      //$('#dt_asociarFacturas').dataTable().fnDestroy();
-        //initTablaAsociarFacturas();
-        if (!datosOK5()) return;
-        var dFecha = moment(vm.dFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
-        var hFecha = moment(vm.hFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
-    
-        var departamentoId = 0;
-        if (vm.sdepartamentoId()) departamentoId = vm.sdepartamentoId();
-        var empresaId = 0;
-        if (vm.sempresaId()) empresaId = vm.sempresaId();
-        var formapagoId = 0;
-        if (vm.sformaPagoId()) formapagoId = vm.sformaPagoId();
-      
-        var url = myconfig.apiUrl + "/api/anticiposProveedores/usuario/logado/departamento/docpago/" + dFecha + "/" + hFecha
-        + "/" + empresaId 
-        + "/"  + departamentoId 
-        + "/"  + formapagoId 
+    //$('#dt_asociarFacturas').dataTable().fnDestroy();
+    //initTablaAsociarFacturas();
+    if (!datosOK5()) return;
+    var dFecha = moment(vm.dFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
+    var hFecha = moment(vm.hFecha(), 'DD/MM/YYYY').format('YYYY-MM-DD');
+
+    var departamentoId = 0;
+    if (vm.sdepartamentoId()) departamentoId = vm.sdepartamentoId();
+    var empresaId = 0;
+    if (vm.sempresaId()) empresaId = vm.sempresaId();
+    var formapagoId = 0;
+    if (vm.sformaPagoId()) formapagoId = vm.sformaPagoId();
+
+    var url = myconfig.apiUrl + "/api/anticiposProveedores/usuario/logado/departamento/docpago/" + dFecha + "/" + hFecha
+        + "/" + empresaId
+        + "/" + departamentoId
+        + "/" + formapagoId
         + "/" + usuario.usuarioId;
-        $.ajax({
-            type: "GET",
-            url: url,
-            dataType: "json",
-            contentType: "application/json",
-            success: function (data, status) {
-              
-                // mostramos el botén de alta
-                $('#checkMainAnt').prop('checked', false);
-                if(data.length > 0) {
-                    $("#btnAceptarAsociarAnticipos").show();
-                } else {
-                    mensAlerta("No se han encontrado registros");
-                    $("#btnAceptarAsociarAnticipos").hide();
-                }
-                loadTablaAsociarAnticipos(data);
-            },
-            error: function (err) {
-                mensErrorAjax(err);
-                // si hay algo más que hacer lo haremos aquí.
+    $.ajax({
+        type: "GET",
+        url: url,
+        dataType: "json",
+        contentType: "application/json",
+        success: function (data, status) {
+
+            // mostramos el botén de alta
+            $('#checkMainAnt').prop('checked', false);
+            if (data.length > 0) {
+                $("#btnAceptarAsociarAnticipos").show();
+            } else {
+                mensAlerta("No se han encontrado registros");
+                $("#btnAceptarAsociarAnticipos").hide();
             }
-        });
+            loadTablaAsociarAnticipos(data);
+        },
+        error: function (err) {
+            mensErrorAjax(err);
+            // si hay algo más que hacer lo haremos aquí.
+        }
+    });
 }
 
 
@@ -2315,18 +2381,18 @@ function loadTablaAsociarAnticipos(data) {
         $(field).change(function () {
             if (this.checked) {
                 var data = {
-                antprove: {
-                    antproveId: v.antproveId,
-                }
+                    antprove: {
+                        antproveId: v.antproveId,
+                    }
                 };
                 datosArrayAnt.push(data)
             } else {
-                for(var i=0; i < datosArray.length; i++) {
-					if(datosArrayAnt[i].antprove.antproveId == v.antproveId){
-						datosArrayAnt.splice(i,1);//eliminamos un elemto del array y modificamops su tamaño
-						i = -1;//devolvemos el contador al principio para que vualva a inspeccionar desde el principio del array
-					}
-				}
+                for (var i = 0; i < datosArray.length; i++) {
+                    if (datosArrayAnt[i].antprove.antproveId == v.antproveId) {
+                        datosArrayAnt.splice(i, 1);//eliminamos un elemto del array y modificamops su tamaño
+                        i = -1;//devolvemos el contador al principio para que vualva a inspeccionar desde el principio del array
+                    }
+                }
             }
         });
     });
@@ -2342,7 +2408,7 @@ function confirmarAsociarAnticipos() {
     }, function (ButtonPressed) {
         if (ButtonPressed === "Asociar anticipos") {
             aceptarAsociarAnticipos();
-           }
+        }
         if (ButtonPressed === "Cancelar") {
             // no hacemos nada (no quiere borrar)
         }
@@ -2352,15 +2418,15 @@ function confirmarAsociarAnticipos() {
 
 function aceptarAsociarAnticipos() {
     $('#btnAceptarAsociarAnticipos').prop('disabled', true);
-    var data = 
+    var data =
     {
-        docant: 
+        docant:
         {
             documentoPagoId: documentoPagoId
         },
         datosArrayAnt: datosArrayAnt
     }
-   
+
     $.ajax({
         type: "POST",
         url: myconfig.apiUrl + "/api/documentos_pago/asociar/anticipos",
@@ -2368,12 +2434,12 @@ function aceptarAsociarAnticipos() {
         contentType: "application/json",
         data: JSON.stringify(data),
         success: function (data, status) {
-            if(!data) {
+            if (!data) {
                 mensAlerta("No se han obtenido registros.");
                 $('#btnAceptarAsociarAnticipos').prop('disabled', false);
                 return
             };
-          
+
             mensNormal("Se han asociado las facturas correctamente.");
             $('#btnAceptarAsociarAnticipos').prop('disabled', false);
             $('#modalAsociarAnticipos').modal('hide');
@@ -2383,15 +2449,15 @@ function aceptarAsociarAnticipos() {
                 dataType: "json",
                 contentType: "application/json",
                 data: JSON.stringify(data),
-                success: function(data, status) {
+                success: function (data, status) {
                     // hay que mostrarlo en la zona de datos
                     loadData(data);
                 },
                 error: function (err) {
-                        mensErrorAjax(err);
-                        
-                        // si hay algo más que hacer lo haremos aquí.
-                    }
+                    mensErrorAjax(err);
+
+                    // si hay algo más que hacer lo haremos aquí.
+                }
             });
         },
         error: function (err) {
@@ -2407,10 +2473,10 @@ function editAnticipo(id) {
     //primero comprobamos si el anticipo es de colaborador o no para redirigir a la vista correspondiente
     llamadaAjax("GET", "/api/anticiposProveedores/" + id, null, function (err, data) {
         if (err) return;
-        if(data.esColaborador) url = "AnticipoColaboradorDetalle.html?antproveId=" + id;
+        if (data.esColaborador) url = "AnticipoColaboradorDetalle.html?antproveId=" + id;
         window.open(url, '_blank');
-    });   
+    });
 }
 
 
- 
+

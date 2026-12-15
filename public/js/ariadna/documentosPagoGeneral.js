@@ -58,7 +58,7 @@ function initForm() {
 
     $('#frmRegistros').submit(function () {
         return false
-    });btnSalirFacturasRegistros
+    });
     
     $('#frmFacturasRegistros').submit(function () {
         return false
@@ -89,7 +89,10 @@ function initForm() {
     
     var conservaFiltro = gup("ConservaFiltro");
     var cleaned = gup("cleaned");
-    if(conservaFiltro != 'true' && cleaned != 'true') limpiarFiltros();
+    if (conservaFiltro !== 'true' && cleaned !== 'true') {
+        filtros = { buscar: null };
+        deleteCookie('filtro_docpago');
+    }
 
     // Add event listener for opening and closing details
     $('#dt_documentoPago').on('click', 'td.dt-control', function () {
@@ -100,10 +103,12 @@ function initForm() {
             // This row is already open - close it
             row.child.hide();
             tr.removeClass('shown');
+            tr.find('td.dt-control i').attr('class', 'fa fa-plus-square-o');
         } else {
             // Open this row
             row.child(format(row.data())).show();
             tr.addClass('shown');
+            tr.find('td.dt-control i').attr('class', 'fa fa-minus-square-o');
         }
     });
     // comprobamos parámetros
@@ -156,156 +161,121 @@ function admData() {
     return sel;
 } */
 
-    function initTablaDocumentospago() {
-        tablaDocPago = $('#dt_documentoPago').DataTable({
-            autoWidth: true,
-            bSort: true,
-            "stateSave": true,
-            "stateLoaded": function (settings, state) {
-                state.columns.forEach(function (column, index) {
-                    $('#' + settings.sTableId + '-head-filter-' + index).val(column.search.search);
-                });
-            },
-            "aoColumnDefs": [
-                { "sType": "date-uk", "aTargets": [2] }
-            ],
-            preDrawCallback: function () {
-                if (!responsiveHelper_dt_basic) {
-                    responsiveHelper_dt_basic = new ResponsiveDatatablesHelper($('#dt_documentoPago'), breakpointDefinition);
-                }
-            },
-            rowCallback: function (nRow) {
-                responsiveHelper_dt_basic.createExpandIcon(nRow);
-            },
-            drawCallback: function (oSettings) {
-                responsiveHelper_dt_basic.respond();
-            },
-            language: {
-                processing: "Procesando...",
-                info: "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
-                infoEmpty: "Mostrando registros del 0 al 0 de un total de 0 registros",
-                infoFiltered: "(filtrado de un total de _MAX_ registros)",
-                loadingRecords: "Cargando...",
-                zeroRecords: "No se encontraron resultados",
-                emptyTable: "Ningún dato disponible en esta tabla",
-                paginate: {
-                    first: "Primero",
-                    previous: "Anterior",
-                    next: "Siguiente",
-                    last: "Último"
-                },
-                aria: {
-                    sortAscending: ": Activar para ordenar la columna de manera ascendente",
-                    sortDescending: ": Activar para ordenar la columna de manera descendente"
-                }
-            },
-            data: dataDocumentospago,
-            columns: [
-                {
-                    className: 'dt-control',
-                    orderable: false,
-                    data: null,
-                    defaultContent: ''
-                },
-                { data: "nombre" },
-                {
-                    data: "fecha",
-                    render: function (data, type, row) {
-                        return moment(data).format('DD/MM/YYYY');
-                    }
-                },
-                { data: "pdf" },
-                {
-                    data: 'facturas',
-                    render: function(data, type, row) {
-                        var facturasData = data.map(i => `${i.numeroFacturaProveedor} ${i.ref} ${i.proveedorNombre}`).join(", ");
-                        return facturasData;
-                    }
-                },
-                {
-                    data: 'anticipos',
-                    render: function(data, type, row) {
-                        var anticiposData = data.map(i => `${i.numeroAnticipoProveedor} ${i.proveedorNombreAnticipo}`).join(", ");
-                        return anticiposData;
-                    }
-                },
-                {
-                    data: "documentoPagoId",
-                    render: function (data, type, row) {
-                        var bt1 = "<button class='btn btn-circle btn-danger' onclick='deleteDocumentPago(" + data + ");' title='Eliminar registro'> <i class='fa fa-trash-o fa-fw'></i> </button>";
-                        var bt2 = "<button class='btn btn-circle btn-success' onclick='editDocumentPago(" + data + ");' title='Editar registro'> <i class='fa fa-edit fa-fw'></i> </button>";
-                        var html = "<div class='pull-right'>" + bt1 + " " + bt2 + "</div>";
-                        return html;
-                    }
-                }
-            ]
-        });
-    
-        // Añadir la búsqueda por columnas
-        $('#dt_documentoPago thead tr:eq(1) th').each(function (i) {
-            $('input', this).on('keyup change', function () {
-                if (tablaDocPago.column(i).search() !== this.value) {
-                    tablaDocPago.column(i).search(this.value).draw();
-                }
-            });
-        });
-    
-        // Ordenación personalizada por fecha en formato UK
-        jQuery.extend(jQuery.fn.dataTableExt.oSort, {
-            "date-uk-pre": function (a) {
-                var ukDatea = a.split('/');
-                return (ukDatea[2] + ukDatea[1] + ukDatea[0]) * 1;
-            },
-            "date-uk-asc": function (a, b) {
-                return ((a < b) ? -1 : ((a > b) ? 1 : 0));
-            },
-            "date-uk-desc": function (a, b) {
-                return ((a < b) ? 1 : ((a > b) ? -1 : 0));
-            }
-        });
-    
-        tablaDocPago.columns(4).visible(false);
-        tablaDocPago.columns(5).visible(false);
-    }
-    
+function textoDP(value) {
+    return value == null ? '' : String(value);
+}
 
-    function format(d) {
-        var fac = d.facturas;
-        var ant = d.anticipos;
-        var html = "";
-    
-        html = '<h5>Facturas</h5>';
-        html += '<table cellpadding="4" cellspacing="0" border="0" style="padding-left:50px;">';
-        fac.forEach(e => {
-            html += '<tr>' +
-                '<td>REFERENCIA:</td>' +
-                '<td>' + e.ref + '</td>' +
-                '<td>NÚMERO:</td>' +
-                '<td>' + e.numeroFacturaProveedor + '</td>' +
-                '<td>PROVEEDOR:</td>' +
-                '<td>' + e.proveedorNombre + '</td>' +
-            '</tr>';
+function escaparDP(value) {
+    return $('<span>').text(textoDP(value)).html();
+}
+
+function listaDP(value) {
+    return Array.isArray(value) ? value.filter(function (item) { return item != null; }) : [];
+}
+
+function renderAsociadosDP(data, type, esAnticipo) {
+    var items = listaDP(data);
+    if (type === 'sort' || type === 'type') return items.length;
+    if (type === 'filter') return items.map(function (item) {
+        return (esAnticipo ? [item.numeroAnticipoProveedor, item.proveedorNombreAnticipo] :
+            [item.numeroFacturaProveedor, item.ref, item.proveedorNombre]).map(textoDP).join(' ');
+    }).join(' ');
+    return '<span class="dp-count">' + items.length + '</span>';
+}
+
+function initTablaDocumentospago() {
+    tablaDocPago = $('#dt_documentoPago').DataTable({
+        autoWidth: false,
+        stateSave: true,
+        stateLoadParams: function (settings, state) {
+            // Ignorar estados de la tabla anterior (distinta estructura).
+            if (!state.columns || state.columns.length !== 8) return false;
+            if (gup('ConservaFiltro') !== 'true' || gup('DocumentoPagoId')) {
+                state.search.search = '';
+                state.columns.forEach(function (column) { column.search.search = ''; });
+                state.start = 0;
+            }
+        },
+        order: [[3, 'desc'], [1, 'desc']],
+        pageLength: 25,
+        lengthMenu: [10, 25, 50, 100],
+        language: {
+            search: 'Búsqueda general:', lengthMenu: 'Mostrar _MENU_ registros',
+            processing: 'Procesando...', info: 'Mostrando _START_ a _END_ de _TOTAL_ documentos',
+            infoEmpty: 'Sin documentos', infoFiltered: '(de _MAX_ documentos cargados)',
+            loadingRecords: 'Cargando...', zeroRecords: 'No se encontraron resultados con estos filtros',
+            emptyTable: 'No hay documentos de pago',
+            paginate: { first: 'Primero', previous: 'Anterior', next: 'Siguiente', last: 'Último' }
+        },
+        data: [],
+        columns: [
+            { className: 'dt-control', width: '30px', orderable: false, searchable: false, data: null,
+                defaultContent: '<i class="fa fa-plus-square-o" aria-hidden="true"></i>' },
+            { data: 'documentoPagoId', width: '65px', defaultContent: '', render: function(data, type) {
+                return type === 'display' ? escaparDP(data) : data;
+            } },
+            { data: 'nombre', defaultContent: '', render: function(data, type) {
+                return type === 'display' ? escaparDP(data) : textoDP(data);
+            } },
+            { data: 'fecha', width: '100px', defaultContent: '', render: function(data, type) {
+                var fecha = data ? moment(data) : null;
+                if (!fecha || !fecha.isValid()) return '';
+                if (type === 'sort' || type === 'type') return fecha.format('YYYY-MM-DD');
+                return fecha.format('DD/MM/YYYY');
+            } },
+            { data: 'pdf', defaultContent: '', render: function(data, type) {
+                return type === 'display' ? escaparDP(data) : textoDP(data);
+            } },
+            { data: 'facturas', defaultContent: '', className: 'text-center', width: '80px', render: function(data, type) {
+                return renderAsociadosDP(data, type, false);
+            } },
+            { data: 'anticipos', defaultContent: '', className: 'text-center', width: '80px', render: function(data, type) {
+                return renderAsociadosDP(data, type, true);
+            } },
+            { data: 'documentoPagoId', width: '90px', orderable: false, searchable: false, render: function(data) {
+                var id = Number(data);
+                if (!isFinite(id) || id <= 0 || Math.floor(id) !== id) return '';
+                return '<div class="text-right" style="white-space:nowrap">' +
+                    '<button type="button" class="btn btn-circle btn-danger" onclick="deleteDocumentPago(' + id + ')" title="Eliminar registro"><i class="fa fa-trash-o fa-fw"></i></button> ' +
+                    '<button type="button" class="btn btn-circle btn-success" onclick="editDocumentPago(' + id + ')" title="Editar registro"><i class="fa fa-edit fa-fw"></i></button></div>';
+            } }
+        ]
+    });
+    $('#dpFilters input[data-column]').each(function () {
+        var input = this;
+        var column = tablaDocPago.column(Number($(input).attr('data-column')));
+        $(input).val(column.search()).on('input change', function () {
+            if (column.search() !== this.value) column.search(this.value, false, false).draw();
         });
-        html += '</table>';
-    
-        // Anticipos
-        html += '<h5>Anticipos</h5>';
-        html += '<table cellpadding="4" cellspacing="0" border="0" style="padding-left:50px;">';
-        ant.forEach(e => {
-            html += '<tr>' +
-                '<td>REFERENCIA:</td>' +
-                '<td></td>' +
-                '<td>NÚMERO:</td>' +
-                '<td>' + e.numeroAnticipoProveedor + '</td>' +
-                '<td>PROVEEDOR:</td>' +
-                '<td>' + e.proveedorNombreAnticipo + '</td>' +
-            '</tr>';
+    });
+    $('#btnLimpiarTablaDP').on('click', function () {
+        $('#dpFilters input').val('');
+        $('#dt_documentoPago_filter input').val('');
+        tablaDocPago.search('').columns().search('');
+        tablaDocPago.draw();
+    });
+}
+
+function format(d) {
+    var fac = listaDP(d.facturas), ant = listaDP(d.anticipos);
+    var html = '<div class="dp-detail"><h5>Facturas (' + fac.length + ')</h5>';
+    if (fac.length) {
+        html += '<table class="table table-bordered table-condensed"><thead><tr><th>Referencia</th><th>Nº factura</th><th>Proveedor</th></tr></thead><tbody>';
+        fac.forEach(function(e) {
+            html += '<tr><td>' + escaparDP(e.ref) + '</td><td>' + escaparDP(e.numeroFacturaProveedor) + '</td><td>' + escaparDP(e.proveedorNombre) + '</td></tr>';
         });
-        html += '</table>';
-    
-        return html;
-    }
-    
+        html += '</tbody></table>';
+    } else html += '<p class="text-muted">Sin facturas asociadas</p>';
+    html += '<h5>Anticipos (' + ant.length + ')</h5>';
+    if (ant.length) {
+        html += '<table class="table table-bordered table-condensed"><thead><tr><th>Nº anticipo</th><th>Proveedor</th></tr></thead><tbody>';
+        ant.forEach(function(e) {
+            html += '<tr><td>' + escaparDP(e.numeroAnticipoProveedor) + '</td><td>' + escaparDP(e.proveedorNombreAnticipo) + '</td></tr>';
+        });
+        html += '</tbody></table>';
+    } else html += '<p class="text-muted">Sin anticipos asociados</p>';
+    return html + '</div>';
+}
 
 function datosOK() {
 
@@ -330,16 +300,11 @@ function datosOK() {
 
 
 function loadTablaDocumentospago(data) {
-    var dt = $('#dt_documentoPago').dataTable();
-    if (data !== null && data.length === 0) {
-        mostrarMensajeSmart('No se han encontrado registros');
-        $("#tbDocumentoPago").hide();
-    } else {
-        dt.fnClearTable();
-        dt.fnAddData(data);
-        dt.fnDraw();
-        $("#tbDocumentoPago").show();
-    }
+    $('#tbDocumentoPago').show();
+    tablaDocPago.clear();
+    tablaDocPago.rows.add(Array.isArray(data) ? data : []);
+    tablaDocPago.draw();
+    tablaDocPago.columns.adjust();
 }
 
 function buscarDocumentospago() {
@@ -375,7 +340,7 @@ function buscarDocumentospago() {
         } else {
             $.ajax({
                 type: "GET",
-                url: myconfig.apiUrl + "/api/documentos_pago/?nombre=" + aBuscar,
+                url: myconfig.apiUrl + "/api/documentos_pago/?nombre=" + encodeURIComponent(aBuscar),
                 dataType: "json",
                 contentType: "application/json",
                 success: function (data, status) {
