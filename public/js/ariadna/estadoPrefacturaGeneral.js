@@ -319,6 +319,12 @@ function initTablaPrefacturas() {
 
         drawCallback: function (oSettings) {
             responsiveHelper_dt_basic.respond();
+
+            var dt = this.api();
+
+            calcularResumen(
+                dt.rows({ search: 'applied' }).data().toArray()
+            );
         },
 
         footerCallback: function (row, data, start, end, display) {
@@ -569,6 +575,13 @@ function initTablaPrefacturas() {
             },
             // 15
             {
+                data: "ultimaNotaWeb",
+                defaultContent: "",
+                render: $.fn.dataTable.render.text()
+            },
+
+            // 16
+            {
                 data: "prefacturaId",
 
                 render: function (data, type, row) {
@@ -680,7 +693,6 @@ function loadTablaPrefacturas(data) {
     dt.fnAddData(data);
     dt.fnDraw();
 
-    calcularResumen(data);
 }
 
 function buscarPrefacturas() {
@@ -972,7 +984,8 @@ function generarPdfPrefacturas() {
         11: 'Forma de pago',
         12: 'Observaciones',
         13: 'Dir. Trabajo',
-        14: 'Anticipos'
+        14: 'Anticipos',
+        15: 'Última nota web'
     };
 
     // ---------------------------------------------------------
@@ -988,7 +1001,7 @@ function generarPdfPrefacturas() {
 
         if (
             index >= 0 &&
-            index <= 14 &&
+            index <= 15 &&
             this.visible()
         ) {
             columnasExportadas.push(index);
@@ -1110,6 +1123,10 @@ function generarPdfPrefacturas() {
                     }
 
                     break;
+
+                case 15:
+                    valor = row.ultimaNotaWeb || '';
+                    break;
             }
 
             fila.push(valor);
@@ -1186,6 +1203,10 @@ function generarPdfPrefacturas() {
 
             case 14: // Anticipos
                 estilo.cellWidth = 28;
+                break;
+
+            case 15: // Última nota web
+                estilo.cellWidth = 40;
                 break;
         }
 

@@ -860,13 +860,11 @@ function aceptar(salir) {
                 "nivelFormativoSalud": vm.nivelFormativoSalud(),
                 "nombreRepresentante": vm.nombreRepresentante(),
                 "dniRepresentante": vm.dniRepresentante(),
-                "nombreRepresentante": vm.nombreRepresentante(),
-                "dniRepresentante": vm.dniRepresentante(),
                 "direccionRepresentante": vm.direccionRepresentante(),
                 "poblacionRepresentante": vm.poblacionRepresentante(),
                 "codPostalRepresentante": vm.codPostalRepresentante(),
                 "provinciaRepresentante": vm.provinciaRepresentante(),
-                "tipoViaRepresentanteId": vm.stipoViaRepresentanteId() ? vm.tipoViaRepresentanteId() : null
+                "tipoViaRepresentanteId": vm.stipoViaRepresentanteId() ? vm.stipoViaRepresentanteId() : null
             },
             departamentos: {
                 "departamentos": vm.elegidosDepartamentos()

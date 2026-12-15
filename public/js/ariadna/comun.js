@@ -20,9 +20,9 @@ function recuperaDepartamento(retorno) {
         contentType: "application/json",
         success: function (data, status, request) {
             departamento = data.departamentoTrabajo;
-            loadDepartamentos(departamento, function(err, data) {
-                if(err) return;
-                if(data)  retorno(null, data, status, request);
+            loadDepartamentos(departamento, function (err, data) {
+                if (err) return;
+                if (data) retorno(null, data, status, request);
             });
         },
         error: function (xhr, textStatus, errorThrwon) {
@@ -35,7 +35,7 @@ function recuperaDepartamento(retorno) {
 }
 
 
-function loadDepartamentos(id, done){
+function loadDepartamentos(id, done) {
     llamadaAjax('GET', "/api/departamentos/usuario/" + usuario.usuarioId, null, function (err, data) {
         if (err) return done(err);
         var departamentos = [{
@@ -50,7 +50,7 @@ function loadDepartamentos(id, done){
 }
 
 function cambioDepartamento(departamento) {
-    if(departamento) {
+    if (departamento) {
         departamento = departamento;
         guardaDepartamento(departamento);
     }
@@ -93,11 +93,14 @@ function comprobarLogin() {
         nivelesUsuario(user.nivel);
         // cargar el nombre en la zona correspondiente
         $('#userName').text(user.nombre);
+
+        // Inicializar asistente IA
+        inicializarAgenteIA(user);
     }
     return user.nombre;
 }
 
-function recuperarIdUsuario(){
+function recuperarIdUsuario() {
     // buscar el cookie
     try {
         var user = JSON.parse(getCookie("usuario"));
@@ -108,7 +111,7 @@ function recuperarIdUsuario(){
     return user.usuarioId;
 }
 
-function recuperarUsuario(){
+function recuperarUsuario() {
     // buscar el cookie
     try {
         var user = JSON.parse(getCookie("usuario"));
@@ -167,36 +170,33 @@ function mostrarMensajeSmartSiNo(mens) {
 }
 
 function eventoCerrar() {
-    ClosingVar =true
-        window.onbeforeunload = ExitCheck;
-        function ExitCheck()
-        {   
-            ///control de cerrar la ventana///
-            if(ClosingVar == true && eventSalir == true) 
-              { ExitCheck = false
-                return "Si decide continuar,abandonará la página pudiendo perder los cambios si no ha GRABADO ¡¡¡";
-                
-              }
+    ClosingVar = true
+    window.onbeforeunload = ExitCheck;
+    function ExitCheck() {
+        ///control de cerrar la ventana///
+        if (ClosingVar == true && eventSalir == true) {
+            ExitCheck = false
+            return "Si decide continuar,abandonará la página pudiendo perder los cambios si no ha GRABADO ¡¡¡";
+
         }
+    }
 
 }
 
-function descativarEventoCerrar(){
-	window.onbeforeunload = null;
+function descativarEventoCerrar() {
+    window.onbeforeunload = null;
 }
 
 
 function eventoBorrarCookie(cookie_name, cargada) {
     cargada
-        window.onbeforeunload = borrarCookie;
-        function borrarCookie()
-        {   
-            ///control de cerrar la ventana///
-            if(cargada == false) 
-              {
-                deleteCookie(cookie_name);
-              }
+    window.onbeforeunload = borrarCookie;
+    function borrarCookie() {
+        ///control de cerrar la ventana///
+        if (cargada == false) {
+            deleteCookie(cookie_name);
         }
+    }
 
 }
 
@@ -245,7 +245,7 @@ function setCookie(c_name, value, exdays) {
     }
     var exdate = new Date();
     exdate.setDate(exdate.getDate() + exdays);
-    var c_value = escape(value) + ((exdays == null) ? "" : "; expires=" + exdate.toUTCString())+";path=[/];";
+    var c_value = escape(value) + ((exdays == null) ? "" : "; expires=" + exdate.toUTCString()) + ";path=[/];";
     document.cookie = c_name + "=" + c_value;
 }
 
@@ -384,7 +384,7 @@ function select2Spanish() {
 // Toma un número en formato imprimible español y lo pasa
 // a formato guardable en base de datos.
 function numeroDbf(n) {
-    var a =  n.replace(/\./g, '').replace(',', '.');
+    var a = n.replace(/\./g, '').replace(',', '.');
     return a;
 }
 
@@ -392,8 +392,8 @@ function numeroDbf(n) {
 // Toma un número en formato imprimible español y lo pasa
 // a formato guardable en base de datos pero comprueba antes que se trate de una cadena
 function numeroDbfComprueba(n) {
-    if(!isNaN(n)) return n = numeral(n).format('0,0.00');
-    
+    if (!isNaN(n)) return n = numeral(n).format('0,0.00');
+
     return n.replace('.', '').replace(',', '.');
 }
 
@@ -516,9 +516,9 @@ var mensErrorAjax = function (err) {
             ms = "No se puede eliminar, hay registros que dependen de este en la tabla: " + a2;
         }
         var str = err.responseText.match(/ER_DUP_ENTRY/gi);
-            if (str != null){
-                ms = 'No se pueden crear dos registros iguales';
-            }
+        if (str != null) {
+            ms = 'No se pueden crear dos registros iguales';
+        }
     }
     // Building html response
     var html = ms + "<hr/>"
@@ -579,3 +579,80 @@ var errorGeneral = function (err, done) {
     return err;
 }
 
+// ---------------------------------------------------------
+// ASISTENTE INTELIGENTE IA
+// ---------------------------------------------------------
+
+function inicializarAgenteIA(user) {
+
+    // Comprobar autorización
+    if (!user || !user.accesoIA || !user.tokenIA) {
+        return;
+    }
+
+    // Evitar duplicar el botón
+    if ($('#btnAgenteIA').length > 0) {
+        return;
+    }
+
+    // Comprobar que existe la cabecera
+    if ($('#fullscreen').length === 0) {
+        return;
+    }
+
+    var boton = `
+        <div id="btnAgenteIA"
+             class="btn-header transparent pull-right">
+            <span>
+                <a href="javascript:void(0);"
+                   title="Asistente inteligente IA"
+                   style="background: #28536c;
+                          color: white;
+                          border-color: #28536c;">
+                    <i class="fa fa-comments"></i>
+                </a>
+            </span>
+        </div>
+    `;
+
+    $('#fullscreen').after(boton);
+
+    $('#btnAgenteIA').on('click', function () {
+        abrirAgenteIA();
+    });
+}
+
+
+function abrirAgenteIA() {
+
+    var ancho = 750;
+    var alto = 800;
+
+    var izquierda = Math.max(0, screen.availWidth - ancho - 30);
+    var arriba = 50;
+
+    var ventana = window.open(
+        '',
+        'PROASISTENCIA_IA',
+        'width=' + ancho +
+        ',height=' + alto +
+        ',left=' + izquierda +
+        ',top=' + arriba +
+        ',resizable=yes' +
+        ',scrollbars=yes'
+    );
+
+    if (!ventana) {
+        mostrarMensajeSmart(
+            'El navegador ha bloqueado la ventana del asistente IA.'
+        );
+        return;
+    }
+
+    // Cargar el asistente solamente si la ventana es nueva
+    if (ventana.location.href === 'about:blank') {
+        ventana.location.href = 'AgenteIA.html';
+    }
+
+    ventana.focus();
+}

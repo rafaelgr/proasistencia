@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <title>Asistente IA - PROASISTENCIA</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <link rel="shortcut icon"
+          href="img/favicon/favicon.ico">
+
+    <link rel="stylesheet"
+          href="css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+          href="css/font-awesome.min.css">
+
+    <link rel="stylesheet"
+          href="css/agenteIA.css">
+</head>
+
+<body>
+
+    <div id="agenteIA">
+
+        <!-- CABECERA -->
+        <header class="ia-cabecera">
+
+            <img src="img/logpro.png" class="ia-logo">
+
+            <div class="ia-titulo">
+                <h3>Asistente IA</h3>
+                <span>PROASISTENCIA</span>
+            </div>
+
+            <button id="btnNuevaConversacion"
+                    class="ia-btn-cabecera"
+                    title="Nueva conversación">
+                <i class="fa fa-plus"></i>
+            </button>
+
+            <button id="btnCerrarAgente"
+                    class="ia-btn-cabecera"
+                    title="Cerrar asistente">
+                <i class="fa fa-times"></i>
+            </button>
+
+        </header>
+
+        <!-- CONVERSACIÓN -->
+        <div id="iaConversacion">
+
+            <div class="ia-bienvenida">
+
+                <i class="fa fa-comments-o fa-4x"></i>
+
+                <h2>¿En qué puedo ayudarte?</h2>
+
+                <p>
+                    Soy el asistente inteligente de gestión
+                    de PROASISTENCIA.
+                </p>
+
+                <p>
+                    Escribe una consulta o adjunta un documento PDF.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- INDICADOR DE PROCESAMIENTO -->
+        <div id="iaProcesando" style="display:none;">
+
+            <i class="fa fa-spinner fa-spin"></i>
+            Procesando solicitud...
+
+        </div>
+
+        <!-- ARCHIVO ADJUNTO -->
+        <div id="iaArchivoAdjunto" style="display:none;">
+
+            <i class="fa fa-file-pdf-o"></i>
+
+            <span id="iaNombreArchivo"></span>
+
+            <button id="btnEliminarArchivo"
+                    title="Eliminar archivo">
+                <i class="fa fa-times"></i>
+            </button>
+
+        </div>
+
+        <!-- ENTRADA DE MENSAJES -->
+        <div class="ia-entrada">
+
+            <input type="file"
+                   id="iaArchivo"
+                   accept=".pdf,application/pdf"
+                   multiple
+                   style="display:none;">
+
+            <button id="btnAdjuntarArchivo"
+                    class="ia-btn-adjuntar"
+                    title="Adjuntar documentos PDF">
+
+                <i class="fa fa-paperclip"></i>
+
+            </button>
+
+            <textarea id="iaMensaje"
+                      placeholder="Escribe tu mensaje..."
+                      rows="2"></textarea>
+
+            <button id="btnEnviarMensaje"
+                    class="ia-btn-enviar"
+                    title="Enviar mensaje">
+
+                <i class="fa fa-paper-plane"></i>
+
+            </button>
+
+        </div>
+
+        <!-- PIE -->
+        <footer class="ia-pie">
+            Asistente inteligente de PROASISTENCIA
+        </footer>
+
+    </div>
+
+    <script src="js/libs/jquery-2.1.1.min.js"></script>
+    <script src="js/numeral.js"></script>
+    <script src="js/ariadna/comun.js"></script>
+    <script src="myconfig.js"></script>
+    <script src="js/ariadna/agenteIA.js"></script>
+
+</body>
+
+</html>

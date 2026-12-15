@@ -16,6 +16,7 @@ var dataFacturasLineas;
 var dataBases;
 var dataCobros;
 var dataAnticipos;
+var dataNotas;
 var usuario;
 var usaCalculadora;
 var usaContrato = true;//por defecto se usa contrato
@@ -59,6 +60,7 @@ function initForm() {
     $("#btnAceptar").click(aceptarFactura);
     $("#btnSalir").click(salir());
     $("#btnImprimir").click(imprimir);
+
     $("#frmFactura").submit(function () {
         return false;
     });
@@ -83,6 +85,13 @@ function initForm() {
     });
 
     $("#linea-form").submit(function () {
+        return false;
+    });
+
+    $("#frmNotasWeb").submit(function () {
+        return false;
+    });
+    $("#notasweb-form").submit(function () {
         return false;
     });
 
@@ -164,6 +173,7 @@ function initForm() {
     initTablaCobros();
     initTablaAnticipos();
     initTablaAnticiposAsociados();
+    initTablaNotasWeb();
 
     facturaId = gup('FacturaId');
     cmd = gup("cmd");
@@ -240,6 +250,7 @@ function initForm() {
             loadLineasFactura(data.facturaId);
             loadBasesFactura(data.facturaId);
             loadCobrosFactura(data.facturaId);
+            getNotasWeb(data.facturaId)
             $('#txtFecha').prop('disabled', true);
             //actualización de propiedad al click
             var clienteId = data.clienteId;
@@ -455,6 +466,11 @@ function admData() {
 
     self.file = ko.observable();
     self.nombreFacturaPdf = ko.observable();
+
+
+    self.textoNota = ko.observable();
+    self.titulo = ko.observable();
+    self.notaId = ko.observable();
 }
 
 function loadData(data, desdeLinea) {
@@ -2456,4 +2472,202 @@ function loadDoc(filename) {
         }
     });
 
+}
+
+
+//NOTAS WEB
+
+function initTablaNotasWeb() {
+    tablaNotasWeb = $('#dt_notasweb').dataTable({
+        autoWidth: false,
+        responsive: true,
+        language: {
+            processing: "Procesando...",
+            info: "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+            infoEmpty: "Mostrando registros del 0 al 0 de un total de 0 registros",
+            infoFiltered: "(filtrado de un total de _MAX_ registros)",
+            infoPostFix: "",
+            loadingRecords: "Cargando...",
+            zeroRecords: "No se encontraron resultados",
+            emptyTable: "Ningún dato disponible en esta tabla",
+            paginate: {
+                first: "Primero",
+                previous: "Anterior",
+                next: "Siguiente",
+                last: "Último"
+            },
+            aria: {
+                sortAscending: ": Activar para ordenar la columna de manera ascendente",
+                sortDescending: ": Activar para ordenar la columna de manera descendente"
+            }
+        },
+        data: dataNotas,
+        columnDefs: [{
+            "width": "50%",
+            "targets": 1
+        }],
+        columns: [{
+            data: "titulo"
+        }, {
+            data: "texto"
+        },
+        {
+            data: "fechaCreacion",
+            render: function (data, type, row) {
+                if (data) return moment(data).format('DD/MM/YYYY');
+                return '';
+            }
+        },
+        {
+            data: "fechaEdicion",
+            render: function (data, type, row) {
+                if (data) return moment(data).format('DD/MM/YYYY');
+                return '';
+            }
+        }, {
+            data: "usuarioNombre"
+        },
+        {
+            data: "notaId",
+            render: function (data, type, row) {
+                var bt1 = "<button class='btn btn-circle btn-danger btn-sm' onclick='deleteNotaWeb(" + data + ");' title='Eliminar registro'> <i class='fa fa-trash-o fa-fw'></i> </button>";
+                var bt2 = "<button class='btn btn-circle btn-success btn-sm' data-toggle='modal' data-target='#modalNotasWeb' onclick='editNotaWeb(" + data + ");' title='Editar registro'> <i class='fa fa-edit fa-fw'></i> </button>";
+                if (!usuario.puedeEditar) {
+                    if(row.usuarioNombre !== usuario.nombre) {
+                        bt1 = ""; 
+                        bt2 = ""
+                    }
+                }
+                var html = "<div class='pull-right'>" + bt1 + " " + bt2 + "</div>";
+                return html;
+            }
+        }]
+    });
+}
+
+function aceptarNotaWeb(id) {
+
+     if (!datosOKNotas()) {
+        return;
+    }
+
+    var data = {
+        nota: {
+            notaId: vm.notaId(),
+            registroId: vm.facturaId(),
+            tipo: 2,
+            titulo: vm.titulo(),
+            texto: vm.textoNota(),
+            usuarioId: usuario.usuarioId
+        }
+    }
+    var verbo = "POST";
+    var url = myconfig.apiUrl + "/api/notas/";
+    if (lineaEnEdicion) {
+        verbo = "PUT";
+        url = myconfig.apiUrl + "/api/notas/" + vm.notaId();
+    }
+    llamadaAjax(verbo, url, data, function (err, data) {
+        if (err) return;
+        $('#modalNotasWeb').modal('hide');
+        getNotasWeb(vm.facturaId());
+    });
+}
+
+function deleteNotaWeb(id) {
+    var mensaje = "¿Realmente desea borrar este registro?";
+    mensajeAceptarCancelar(mensaje, function () {
+        // aceptar borra realmente la línea
+        llamadaAjax('DELETE', myconfig.apiUrl + "/api/notas/" + id, null, function (err, data) {
+            if (err) return;
+            getNotasWeb(vm.facturaId());
+        });
+    }, function () {
+        // cancelar no hace nada
+    });
+}
+
+function loadNotaWeb(data) {
+    vm.notaId(data.notaId);
+    vm.titulo(data.titulo);
+    vm.textoNota(data.texto);
+    //
+    //loadComerciales(data.comercialId);
+}
+
+function limpiaNotaWeb(data) {
+    vm.notaId(0);
+    vm.titulo(null);
+    vm.textoNota(null);
+    //loadComerciales(0);
+}
+
+
+function nuevaNotaWeb() {
+    limpiaNotaWeb(); // es un alta
+    lineaEnEdicion = false;
+}
+
+function loadTablaNotasWeb(data) {
+    var dt = $('#dt_notasweb').dataTable();
+    if (data !== null && data.length === 0) {
+        data = null;
+    }
+    dt.fnClearTable();
+    if (data) dt.fnAddData(data);
+    dt.fnDraw();
+}
+
+function getNotasWeb(facturaId) {
+    llamadaAjax("GET", myconfig.apiUrl + "/api/notas/por-tipo/" + facturaId + "/" + 2, null, function (err, data) {
+        if (err) return;
+        loadTablaNotasWeb(data);
+    });
+}
+
+function editNotaWeb(id) {
+    lineaEnEdicion = true;
+    $.ajax({
+        type: "GET",
+        url: "/api/notas/" + id,
+        dataType: "json",
+        contentType: "application/json",
+        success: function (data, status) {
+            if (data) {
+                loadNotaWeb(data);
+            }
+        },
+        error: function (err) {
+            mensErrorAjax(err);
+            // si hay algo más que hacer lo haremos aquí.
+        }
+    });
+}
+
+
+function datosOKNotas() {
+    $('#notasweb-form').validate({
+        rules: {
+            txtTitulo: {
+                required: true
+            },
+            txtTextoNota: {
+                required: true
+            }
+        },
+        // Messages for form validation
+        messages: {
+            txtTitulo: {
+                required: "Debe escribir un título"
+            },
+            txtTextoNota: {
+                required: "Debe escribir un texto",
+            }
+        },
+        // Do not change code below
+        errorPlacement: function (error, element) {
+            error.insertAfter(element.parent());
+        }
+    });
+    return $('#notasweb-form').valid();
 }
