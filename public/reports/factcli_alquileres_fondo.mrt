@@ -1,16 +1,24 @@
 {
-  "ReportVersion": "2025.4.3",
-  "ReportGuid": "3debb38c51ab6ef36d258010574fd4b4",
+  "ReportVersion": "2021.3.6.0",
+  "ReportGuid": "19f6b849d9d3483db71f036582d10c17",
   "ReportName": "FacturaGrupo",
   "ReportAlias": "FacturaGrupo",
-  "ReportFile": "factcli_alquileres_fondo.mrt",
   "ReportAuthor": "rafa@myariadna.com",
   "ReportCreated": "/Date(-3600000+0100)/",
-  "ReportChanged": "/Date(1797434300000+0100)/",
+  "ReportChanged": "/Date(1729495969482+0200)/",
   "EngineVersion": "EngineV2",
-  "ReportUnit": "Centimeters",
-  "ScriptLanguage": "CSharp",
   "CalculationMode": "Interpretation",
+  "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\n\r\nnamespace Reports\r\n{\r\n    public class FacturaProasistencia : Stimulsoft.Report.StiReport\r\n    {\r\n        public FacturaProasistencia()        {\r\n            this.InitializeComponent();\r\n        }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
+  "ReferencedAssemblies": {
+    "0": "System.Dll",
+    "1": "System.Drawing.Dll",
+    "2": "System.Windows.Forms.Dll",
+    "3": "System.Data.Dll",
+    "4": "System.Xml.Dll",
+    "5": "Stimulsoft.Controls.Dll",
+    "6": "Stimulsoft.Base.Dll",
+    "7": "Stimulsoft.Report.Dll"
+  },
   "Dictionary": {
     "DataSources": {
       "0": {
@@ -21,6 +29,7 @@
         "Columns": {
           "0": {
             "Name": "facturaId",
+            "Index": -1,
             "NameInSource": "facturaId",
             "Alias": "facturaId",
             "Type": "System.Int32",
@@ -28,6 +37,7 @@
           },
           "1": {
             "Name": "prefacturaId",
+            "Index": -1,
             "NameInSource": "prefacturaId",
             "Alias": "prefacturaId",
             "Type": "System.Int32",
@@ -35,6 +45,7 @@
           },
           "2": {
             "Name": "ano",
+            "Index": -1,
             "NameInSource": "ano",
             "Alias": "ano",
             "Type": "System.Int32",
@@ -42,6 +53,7 @@
           },
           "3": {
             "Name": "numero",
+            "Index": -1,
             "NameInSource": "numero",
             "Alias": "numero",
             "Type": "System.Int32",
@@ -49,6 +61,7 @@
           },
           "4": {
             "Name": "serie",
+            "Index": -1,
             "NameInSource": "serie",
             "Alias": "serie",
             "Type": "System.String",
@@ -56,6 +69,7 @@
           },
           "5": {
             "Name": "fecha",
+            "Index": -1,
             "NameInSource": "fecha",
             "Alias": "fecha",
             "Type": "System.String",
@@ -63,6 +77,7 @@
           },
           "6": {
             "Name": "fechaOrden",
+            "Index": -1,
             "NameInSource": "fechaOrden",
             "Alias": "fechaOrden",
             "Type": "System.DateTime",
@@ -70,235 +85,273 @@
           },
           "7": {
             "Name": "empresaId",
+            "Index": -1,
             "NameInSource": "empresaId",
             "Alias": "empresaId",
             "Type": "System.Int32"
           },
           "8": {
             "Name": "clienteId",
+            "Index": -1,
             "NameInSource": "clienteId",
             "Alias": "clienteId",
             "Type": "System.Int32"
           },
           "9": {
             "Name": "contratoClienteMantenimientoId",
+            "Index": -1,
             "NameInSource": "contratoClienteMantenimientoId",
             "Alias": "contratoClienteMantenimientoId",
             "Type": "System.Int32"
           },
           "10": {
             "Name": "emisorNif",
+            "Index": -1,
             "NameInSource": "emisorNif",
             "Alias": "emisorNif",
             "Type": "System.String"
           },
           "11": {
             "Name": "emisorNombre",
+            "Index": -1,
             "NameInSource": "emisorNombre",
             "Alias": "emisorNombre",
             "Type": "System.String"
           },
           "12": {
             "Name": "emisorDireccion",
+            "Index": -1,
             "NameInSource": "emisorDireccion",
             "Alias": "emisorDireccion",
             "Type": "System.String"
           },
           "13": {
             "Name": "emisorCodPostal",
+            "Index": -1,
             "NameInSource": "emisorCodPostal",
             "Alias": "emisorCodPostal",
             "Type": "System.String"
           },
           "14": {
             "Name": "emisorPoblacion",
+            "Index": -1,
             "NameInSource": "emisorPoblacion",
             "Alias": "emisorPoblacion",
             "Type": "System.String"
           },
           "15": {
             "Name": "emisorProvincia",
+            "Index": -1,
             "NameInSource": "emisorProvincia",
             "Alias": "emisorProvincia",
             "Type": "System.String"
           },
           "16": {
             "Name": "receptorNif",
+            "Index": -1,
             "NameInSource": "receptorNif",
             "Alias": "receptorNif",
             "Type": "System.String"
           },
           "17": {
             "Name": "receptorNombre",
+            "Index": -1,
             "NameInSource": "receptorNombre",
             "Alias": "receptorNombre",
             "Type": "System.String"
           },
           "18": {
             "Name": "receptorDireccion",
+            "Index": -1,
             "NameInSource": "receptorDireccion",
             "Alias": "receptorDireccion",
             "Type": "System.String"
           },
           "19": {
             "Name": "receptorCodPostal",
+            "Index": -1,
             "NameInSource": "receptorCodPostal",
             "Alias": "receptorCodPostal",
             "Type": "System.String"
           },
           "20": {
             "Name": "receptorPoblacion",
+            "Index": -1,
             "NameInSource": "receptorPoblacion",
             "Alias": "receptorPoblacion",
             "Type": "System.String"
           },
           "21": {
             "Name": "receptorProvincia",
+            "Index": -1,
             "NameInSource": "receptorProvincia",
             "Alias": "receptorProvincia",
             "Type": "System.String"
           },
           "22": {
             "Name": "total",
+            "Index": -1,
             "NameInSource": "total",
             "Alias": "total",
             "Type": "System.Decimal"
           },
           "23": {
             "Name": "totalConIva",
+            "Index": -1,
             "NameInSource": "totalConIva",
             "Alias": "totalConIva",
             "Type": "System.Decimal"
           },
           "24": {
             "Name": "formaPago",
+            "Index": -1,
             "NameInSource": "formaPago",
             "Alias": "formaPago",
             "Type": "System.String"
           },
           "25": {
             "Name": "observaciones",
+            "Index": -1,
             "NameInSource": "observaciones",
             "Alias": "observaciones",
             "Type": "System.String"
           },
           "26": {
             "Name": "periodo",
+            "Index": -1,
             "NameInSource": "periodo",
             "Alias": "periodo",
             "Type": "System.String"
           },
           "27": {
             "Name": "porcentajeRetencion",
+            "Index": -1,
             "NameInSource": "porcentajeRetencion",
             "Alias": "porcentajeRetencion",
             "Type": "System.Decimal"
           },
           "28": {
             "Name": "importeRetencion",
+            "Index": -1,
             "NameInSource": "importeRetencion",
             "Alias": "importeRetencion",
             "Type": "System.Decimal"
           },
           "29": {
             "Name": "numeroVencimientos",
+            "Index": -1,
             "NameInSource": "numeroVencimientos",
             "Alias": "numeroVencimientos",
             "Type": "System.Int32"
           },
           "30": {
             "Name": "primerVencimiento",
+            "Index": -1,
             "NameInSource": "primerVencimiento",
             "Alias": "primerVencimiento",
             "Type": "System.Int32"
           },
           "31": {
             "Name": "restoVencimiento",
+            "Index": -1,
             "NameInSource": "restoVencimiento",
             "Alias": "restoVencimiento",
             "Type": "System.Int32"
           },
           "32": {
             "Name": "postalTipoVia",
+            "Index": -1,
             "NameInSource": "postalTipoVia",
             "Alias": "postalTipoVia",
             "Type": "System.String"
           },
           "33": {
             "Name": "postalDireccion",
+            "Index": -1,
             "NameInSource": "postalDireccion",
             "Alias": "postalDireccion",
             "Type": "System.String"
           },
           "34": {
             "Name": "postalCodPostal",
+            "Index": -1,
             "NameInSource": "postalCodPostal",
             "Alias": "postalCodPostal",
             "Type": "System.String"
           },
           "35": {
             "Name": "postalPoblacion",
+            "Index": -1,
             "NameInSource": "postalPoblacion",
             "Alias": "postalPoblacion",
             "Type": "System.String"
           },
           "36": {
             "Name": "postalProvincia",
+            "Index": -1,
             "NameInSource": "postalProvincia",
             "Alias": "postalProvincia",
             "Type": "System.String"
           },
           "37": {
             "Name": "iban",
+            "Index": -1,
             "NameInSource": "iban",
             "Alias": "iban",
             "Type": "System.String"
           },
           "38": {
             "Name": "vencimiento",
+            "Index": -1,
             "NameInSource": "vencimiento",
             "Alias": "vencimiento",
             "Type": "System.DateTime"
           },
           "39": {
             "Name": "cuenta",
+            "Index": -1,
             "NameInSource": "cuenta",
             "Alias": "cuenta",
             "Type": "System.String"
           },
           "40": {
             "Name": "direccion2",
+            "Index": -1,
             "NameInSource": "direccion2",
             "Alias": "direccion2",
             "Type": "System.String"
           },
           "41": {
             "Name": "codPostal2",
+            "Index": -1,
             "NameInSource": "codPostal2",
             "Alias": "codPostal2",
             "Type": "System.String"
           },
           "42": {
             "Name": "poblacion2",
+            "Index": -1,
             "NameInSource": "poblacion2",
             "Alias": "poblacion2",
             "Type": "System.String"
           },
           "43": {
             "Name": "provincia2",
+            "Index": -1,
             "NameInSource": "provincia2",
             "Alias": "provincia2",
             "Type": "System.String"
           },
           "44": {
             "Name": "observacionesPago",
+            "Index": -1,
             "NameInSource": "observacionesPago",
             "Alias": "observacionesPago",
             "Type": "System.String"
           }
         },
         "NameInSource": "PROA_REPORT",
-        "SqlCommand": "SELECT\npf.facturaId, pf.prefacturaId, pf.ano, pf.numero, pf.serie, DATE_FORMAT(pf.fecha,'%d-%m-%Y') AS fecha, pf.fecha AS fechaOrden,\npf.empresaId, pf.clienteId, pf.contratoClienteMantenimientoId,\npf.emisorNif, pf.emisorNombre, pf.emisorDireccion, pf.emisorCodPostal, pf.emisorPoblacion, pf.emisorProvincia,\npf.receptorNif, pf.receptorNombre, pf.receptorDireccion, pf.receptorCodPostal, pf.receptorPoblacion, pf.receptorProvincia,\npf.total, pf.totalConIva, fp.nombre AS formaPago, pf.observaciones, pf.periodo, pf.porcentajeRetencion, pf.importeRetencion,\nfp.numeroVencimientos, fp.primerVencimiento, fp.restoVencimiento,\ntpv.nombre AS postalTipoVia, cl.direccion3 AS postalDireccion, cl.codPostal3 AS postalCodPostal, cl.poblacion3 AS postalPoblacion, cl.provincia3 AS postalProvincia,\ncl.iban, DATE_ADD(pf.fecha,INTERVAL fp.primerVencimiento + 1 DAY) AS vencimiento,\nCONCAT(SUBSTR(cl.iban,1,4), \"****************\", SUBSTR(cl.iban,20))  AS cuenta,\ncnt.direccion AS direccion2, cnt.codPostal AS codPostal2, cnt.poblacion AS poblacion2, cnt.provincia AS provincia2, pf.observacionesPago\nFROM facturas AS pf\nLEFT JOIN formas_pago AS fp ON fp.formaPagoId = pf.formapagoId\nLEFT JOIN clientes AS cl ON cl.clienteId = pf.clienteId\nLEFT JOIN contratos AS cnt ON cnt.contratoId = pf.contratoId\nLEFT JOIN clientes AS cl2 ON cl2.clienteId = cnt.clienteId\nLEFT JOIN tipos_via AS tpv ON tpv.tipoViaId = cl.tipoViaId3\n"
+        "SqlCommand": "SELECT\r\npf.facturaId, pf.prefacturaId, pf.ano, pf.numero, pf.serie, DATE_FORMAT(pf.fecha,'%d-%m-%Y') AS fecha, pf.fecha AS fechaOrden,\r\npf.empresaId, pf.clienteId, pf.contratoClienteMantenimientoId,\r\npf.emisorNif, pf.emisorNombre, pf.emisorDireccion, pf.emisorCodPostal, pf.emisorPoblacion, pf.emisorProvincia,\r\npf.receptorNif, pf.receptorNombre, pf.receptorDireccion, pf.receptorCodPostal, pf.receptorPoblacion, pf.receptorProvincia,\r\npf.total, pf.totalConIva, fp.nombre AS formaPago, pf.observaciones, pf.periodo, pf.porcentajeRetencion, pf.importeRetencion,\r\nfp.numeroVencimientos, fp.primerVencimiento, fp.restoVencimiento,\r\ntpv.nombre AS postalTipoVia, cl.direccion3 AS postalDireccion, cl.codPostal3 AS postalCodPostal, cl.poblacion3 AS postalPoblacion, cl.provincia3 AS postalProvincia,\r\ncl.iban, DATE_ADD(pf.fecha,INTERVAL fp.primerVencimiento + 1 DAY) AS vencimiento,\r\nCONCAT(SUBSTR(cl.iban,1,4), \"****************\", SUBSTR(cl.iban,20))  AS cuenta,\r\ncnt.direccion AS direccion2, cnt.codPostal AS codPostal2, cnt.poblacion AS poblacion2, cnt.provincia AS provincia2, pf.observacionesPago\r\nFROM facturas AS pf\r\nLEFT JOIN formas_pago AS fp ON fp.formaPagoId = pf.formapagoId\r\nLEFT JOIN clientes AS cl ON cl.clienteId = pf.clienteId\r\nLEFT JOIN contratos AS cnt ON cnt.contratoId = pf.contratoId\r\nLEFT JOIN clientes AS cl2 ON cl2.clienteId = cnt.clienteId\r\nLEFT JOIN tipos_via AS tpv ON tpv.tipoViaId = cl.tipoViaId3\r\n"
       },
       "1": {
         "Ident": "StiMySqlSource",
@@ -308,109 +361,126 @@
         "Columns": {
           "0": {
             "Name": "articuloId",
+            "Index": -1,
             "NameInSource": "articuloId",
             "Alias": "articuloId",
             "Type": "System.Int32"
           },
           "1": {
             "Name": "cantidad",
+            "Index": -1,
             "NameInSource": "cantidad",
             "Alias": "cantidad",
             "Type": "System.Decimal"
           },
           "2": {
             "Name": "capituloLinea",
+            "Index": -1,
             "NameInSource": "capituloLinea",
             "Alias": "capituloLinea",
             "Type": "System.String"
           },
           "3": {
             "Name": "coste",
+            "Index": -1,
             "NameInSource": "coste",
             "Alias": "coste",
             "Type": "System.Decimal"
           },
           "4": {
             "Name": "descripcion",
+            "Index": -1,
             "NameInSource": "descripcion",
             "Alias": "descripcion",
             "Type": "System.String"
           },
           "5": {
             "Name": "facturaId",
+            "Index": -1,
             "NameInSource": "facturaId",
             "Alias": "facturaId",
             "Type": "System.Int32"
           },
           "6": {
             "Name": "facturaLineaId",
+            "Index": -1,
             "NameInSource": "facturaLineaId",
             "Alias": "facturaLineaId",
             "Type": "System.Int32"
           },
           "7": {
             "Name": "grupo",
+            "Index": -1,
             "NameInSource": "grupo",
             "Alias": "grupo",
             "Type": "System.String"
           },
           "8": {
             "Name": "importe",
+            "Index": -1,
             "NameInSource": "importe",
             "Alias": "importe",
             "Type": "System.Decimal"
           },
           "9": {
             "Name": "linea",
+            "Index": -1,
             "NameInSource": "linea",
             "Alias": "linea",
             "Type": "System.Decimal"
           },
           "10": {
             "Name": "porcentaje",
+            "Index": -1,
             "NameInSource": "porcentaje",
             "Alias": "porcentaje",
             "Type": "System.Decimal"
           },
           "11": {
             "Name": "porcentajeAgente",
+            "Index": -1,
             "NameInSource": "porcentajeAgente",
             "Alias": "porcentajeAgente",
             "Type": "System.Decimal"
           },
           "12": {
             "Name": "porcentajeBeneficio",
+            "Index": -1,
             "NameInSource": "porcentajeBeneficio",
             "Alias": "porcentajeBeneficio",
             "Type": "System.Decimal"
           },
           "13": {
             "Name": "tipoIva",
+            "Index": -1,
             "NameInSource": "tipoIva",
             "Alias": "tipoIva",
             "Type": "System.String"
           },
           "14": {
             "Name": "tipoIvaId",
+            "Index": -1,
             "NameInSource": "tipoIvaId",
             "Alias": "tipoIvaId",
             "Type": "System.Int32"
           },
           "15": {
             "Name": "totalLinea",
+            "Index": -1,
             "NameInSource": "totalLinea",
             "Alias": "totalLinea",
             "Type": "System.Decimal"
           },
           "16": {
             "Name": "unidadId",
+            "Index": -1,
             "NameInSource": "unidadId",
             "Alias": "unidadId",
             "Type": "System.Int32"
           }
         },
         "NameInSource": "PROA_REPORT",
-        "SqlCommand": "SELECT pfl.*, t.nombre AS tipoIva, ga.nombre AS grupo\nFROM facturas_lineas AS pfl\nLEFT JOIN tipos_iva AS t ON t.tipoIvaId = pfl.tipoIvaId\nLEFT JOIN articulos AS a ON a.articuloId = pfl.articuloId\nLEFT JOIN grupo_articulo AS ga ON ga.grupoArticuloId = a.grupoArticuloId"
+        "SqlCommand": "SELECT pfl.*, t.nombre AS tipoIva, ga.nombre AS grupo\r\nFROM facturas_lineas AS pfl\r\nLEFT JOIN tipos_iva AS t ON t.tipoIvaId = pfl.tipoIvaId\r\nLEFT JOIN articulos AS a ON a.articuloId = pfl.articuloId\r\nLEFT JOIN grupo_articulo AS ga ON ga.grupoArticuloId = a.grupoArticuloId"
       },
       "2": {
         "Ident": "StiMySqlSource",
@@ -420,49 +490,56 @@
         "Columns": {
           "0": {
             "Name": "base",
+            "Index": -1,
             "NameInSource": "base",
             "Alias": "base",
             "Type": "System.Decimal"
           },
           "1": {
             "Name": "cuota",
+            "Index": -1,
             "NameInSource": "cuota",
             "Alias": "cuota",
             "Type": "System.Decimal"
           },
           "2": {
             "Name": "facturaBaseId",
+            "Index": -1,
             "NameInSource": "facturaBaseId",
             "Alias": "facturaBaseId",
             "Type": "System.Int32"
           },
           "3": {
             "Name": "facturaId",
+            "Index": -1,
             "NameInSource": "facturaId",
             "Alias": "facturaId",
             "Type": "System.Int32"
           },
           "4": {
             "Name": "porcentaje",
+            "Index": -1,
             "NameInSource": "porcentaje",
             "Alias": "porcentaje",
             "Type": "System.Decimal"
           },
           "5": {
             "Name": "tipoIva",
+            "Index": -1,
             "NameInSource": "tipoIva",
             "Alias": "tipoIva",
             "Type": "System.String"
           },
           "6": {
             "Name": "tipoIvaId",
+            "Index": -1,
             "NameInSource": "tipoIvaId",
             "Alias": "tipoIvaId",
             "Type": "System.Int32"
           }
         },
         "NameInSource": "PROA_REPORT",
-        "SqlCommand": "SELECT pfb.*, t.nombre AS tipoIva\nFROM facturas_bases AS pfb\nLEFT JOIN tipos_iva AS t ON t.tipoIvaId = pfb.tipoIvaId"
+        "SqlCommand": "SELECT pfb.*, t.nombre AS tipoIva\r\nFROM facturas_bases AS pfb\r\nLEFT JOIN tipos_iva AS t ON t.tipoIvaId = pfb.tipoIvaId"
       }
     },
     "Databases": {
@@ -517,7 +594,6 @@
         "0": {
           "Ident": "StiPageHeaderBand",
           "Name": "PageHeaderBand1",
-          "CanGrow": true,
           "ClientRectangle": "0,0.4,19,1.6",
           "Interaction": {
             "Ident": "StiInteraction"
@@ -528,7 +604,7 @@
             "0": {
               "Ident": "StiText",
               "Name": "Text15",
-              "ClientRectangle": "0.4,0.16,18.2,1.1",
+              "ClientRectangle": "5.6,0.4,7.4,1",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -536,8 +612,7 @@
                 "Value": "FONDOGAR SL"
               },
               "HorAlignment": "Center",
-              "VertAlignment": "Center",
-              "Font": ";27.75;Bold;",
+              "Font": ";27.75;;",
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:DarkRed",
@@ -548,7 +623,6 @@
         "1": {
           "Ident": "StiPageFooterBand",
           "Name": "PageFooterBand1",
-          "CanGrow": true,
           "ClientRectangle": "0,37.18,19,1.6",
           "Interaction": {
             "Ident": "StiInteraction"
@@ -559,7 +633,7 @@
             "0": {
               "Ident": "StiText",
               "Name": "Text46",
-              "ClientRectangle": "0.4,1.08,18.2,0.42",
+              "ClientRectangle": "0.4,0.96,18.4,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -567,7 +641,6 @@
                 "Value": "{PageNumber} de {TotalPageCount}"
               },
               "HorAlignment": "Center",
-              "VertAlignment": "Center",
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
@@ -576,7 +649,7 @@
             "1": {
               "Ident": "StiText",
               "Name": "Text7",
-              "ClientRectangle": "0.4,0.15,18.2,0.86",
+              "ClientRectangle": "0.4,0.36,18.4,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -584,13 +657,10 @@
                 "Value": "FONDOGAR, S.L.  R.M. MADRID. Tomo 8618, Secc. 8ª, Folio 166, Hoja M-138714 C.I.F.: B-81002057 – Avda. Ramón y Cajal 37 – 28470 - Cercedilla (Madrid)"
               },
               "HorAlignment": "Center",
-              "VertAlignment": "Center",
+              "Font": ";7;;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
-              "TextOptions": {
-                "WordWrap": true
-              },
               "Type": "Expression"
             }
           }
@@ -598,8 +668,7 @@
         "2": {
           "Ident": "StiDataBand",
           "Name": "Datacabecera",
-          "CanGrow": true,
-          "ClientRectangle": "0,2.8,19,7.6",
+          "ClientRectangle": "0,2.8,19,8",
           "Interaction": {
             "Ident": "StiBandInteraction"
           },
@@ -609,78 +678,61 @@
             "0": {
               "Ident": "StiText",
               "Name": "Text2",
-              "ClientRectangle": "0.4,4.64,18.2,0.39",
+              "ClientRectangle": "0.4,3.8,9.2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "PERIODO FACTURADO: {cabecera.periodo}"
               },
-              "VertAlignment": "Center",
-              "Font": ";10;;",
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "TextOptions": {
-                "WordWrap": true
-              },
               "Type": "Expression"
             },
             "1": {
               "Ident": "StiText",
               "Name": "Text3",
               "Guid": "5ffb76caf207fddb6b054e673fb7072b",
-              "ClientRectangle": "0.4,5.16,18.2,0.39",
+              "ClientRectangle": "0.4,5,9.2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "FORMA DE PAGO: {cabecera.formaPago}"
               },
-              "VertAlignment": "Center",
-              "Font": ";10;;",
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "TextOptions": {
-                "WordWrap": true
-              },
               "Type": "Expression"
             },
             "2": {
               "Ident": "StiText",
               "Name": "Text4",
               "Guid": "d495c8dfce906ed9f13cf12fa22036fa",
-              "ClientRectangle": "0.4,6.16,18.2,0.34",
+              "ClientRectangle": "0.4,6.2,9.2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "CUENTA: {cabecera.cuenta}"
               },
-              "VertAlignment": "Center",
-              "Font": ";10;;",
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "TextOptions": {
-                "WordWrap": true
-              },
               "Type": "Expression"
             },
             "3": {
               "Ident": "StiText",
               "Name": "Text5",
               "Guid": "fb4412266ffd6f1568b1d36d79e3497a",
-              "ClientRectangle": "0.4,5.68,18.2,0.39",
+              "ClientRectangle": "0.4,5.6,9.2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "VENCIMIENTO: {cabecera.vencimiento.ToString(\"dd/MM/yyyy\")}"
               },
-              "VertAlignment": "Center",
-              "Font": ";10;;",
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
@@ -689,21 +741,16 @@
             "4": {
               "Ident": "StiText",
               "Name": "Text6",
-              "ClientRectangle": "0.4,6.59,18.2,0.72",
+              "ClientRectangle": "0.2,7,18.6,0.8",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "INMUEBLE: {cabecera.direccion2} ({cabecera.codPostal2} {cabecera.poblacion2}) {cabecera.provincia2}"
               },
-              "VertAlignment": "Center",
-              "Font": ";10;Bold;",
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "TextOptions": {
-                "WordWrap": true
-              },
               "Type": "Expression"
             },
             "5": {
@@ -711,14 +758,14 @@
               "Name": "Text8",
               "Guid": "93054957ded0f687d3cda265e99959f9",
               "CanGrow": true,
-              "ClientRectangle": "10.1,0.55,8.5,0.88",
+              "ClientRectangle": "10.4,0.2,8.4,0.8",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "{cabecera.receptorNombre}"
               },
-              "Font": ";11;Bold;",
+              "Font": ";10;;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
@@ -731,56 +778,47 @@
               "Ident": "StiText",
               "Name": "Text9",
               "Guid": "1b64a8a6dc701caad1e8735aea6f2996",
-              "ClientRectangle": "10.1,1.5,8.5,0.62",
+              "ClientRectangle": "10.4,1.4,8.4,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "{cabecera.postalTipoVia} {cabecera.postalDireccion}"
               },
-              "VertAlignment": "Center",
               "Font": ";10;;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
-              "TextOptions": {
-                "WordWrap": true
-              },
               "Type": "Expression"
             },
             "7": {
               "Ident": "StiText",
               "Name": "Text10",
               "Guid": "ea4dfc838f5c52eaa083b9476e797864",
-              "ClientRectangle": "10.1,2.17,8.5,0.55",
+              "ClientRectangle": "10.4,2,8.4,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "({cabecera.postalCodPostal}) {cabecera.postalPoblacion}"
               },
-              "VertAlignment": "Center",
               "Font": ";10;;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
-              "TextOptions": {
-                "WordWrap": true
-              },
               "Type": "Expression"
             },
             "8": {
               "Ident": "StiText",
               "Name": "Text16",
               "Guid": "8b957417ebd17a2c7b13579a93c4b226",
-              "ClientRectangle": "10.1,2.76,8.5,0.5",
+              "ClientRectangle": "10.4,2.6,8.4,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "{cabecera.postalProvincia}"
               },
-              "VertAlignment": "Center",
               "Font": ";10;;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
@@ -790,14 +828,13 @@
             "9": {
               "Ident": "StiText",
               "Name": "Text26",
-              "ClientRectangle": "2,3.95,2.6,0.45",
+              "ClientRectangle": "7,3.4,2.8,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "{cabecera.fecha}"
               },
-              "VertAlignment": "Center",
               "Font": ";10;;",
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
@@ -807,15 +844,14 @@
               "Ident": "StiText",
               "Name": "Text30",
               "Guid": "16e6e2d618a59a33f2923616bc1ef913",
-              "ClientRectangle": "0.4,3.55,8.8,0.45",
+              "ClientRectangle": "0.4,3.4,2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
-                "Value": "{IIF(cabecera.totalConIva < 0, \"Fac. rectificativa\", \"Factura\")} {cabecera.serie}-{cabecera.ano}-{cabecera.numero.ToString(\"000000\")}"
+                "Value": "FACTURA: "
               },
-              "VertAlignment": "Center",
-              "Font": ";11;Bold;",
+              "Font": ";10;;",
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
@@ -823,16 +859,15 @@
             },
             "11": {
               "Ident": "StiText",
-              "Name": "Text11",
-              "Guid": "72d6785d355f49159a851d0db7af3d64",
-              "ClientRectangle": "0.4,1.5,8.8,0.48",
+              "Name": "Text31",
+              "Guid": "3ddbb1fc06aab31efe10924664c6ed2a",
+              "ClientRectangle": "2.4,3.4,2.8,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
-                "Value": "NIF: {cabecera.receptorNif}"
+                "Value": "{cabecera.serie}-{cabecera.ano}-{cabecera.numero.ToString(\"000000\")}"
               },
-              "VertAlignment": "Center",
               "Font": ";10;;",
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
@@ -841,59 +876,51 @@
             },
             "12": {
               "Ident": "StiText",
+              "Name": "Text32",
+              "Guid": "7c1c994bc345f2e0930c017b5ffe8e64",
+              "ClientRectangle": "5.4,3.4,1.6,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "FECHA: "
+              },
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "13": {
+              "Ident": "StiText",
+              "Name": "Text11",
+              "Guid": "72d6785d355f49159a851d0db7af3d64",
+              "ClientRectangle": "0.4,1.4,9.2,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "NIF: {cabecera.receptorNif}"
+              },
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "14": {
+              "Ident": "StiText",
               "Name": "Text12",
               "Guid": "0a5f2a5da815496fbb1534fccdf6f85f",
               "CanGrow": true,
-              "ClientRectangle": "0.4,0.55,8.8,0.88",
+              "ClientRectangle": "0.4,0.2,9.2,0.8",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "{cabecera.receptorNombre}"
               },
-              "Font": ";11;Bold;",
-              "Border": ";;;;;;;solid:0,0,0",
-              "Brush": "solid:",
-              "TextBrush": "solid:0,0,0",
-              "TextOptions": {
-                "WordWrap": true
-              },
-              "Type": "Expression"
-            },
-            "13": {
-              "Ident": "StiText",
-              "Name": "Text13",
-              "Guid": "a3fa1c823a764f70a120a190baa292ed",
-              "ClientRectangle": "0.4,2.04,8.8,0.55",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "Text": {
-                "Value": "{cabecera.receptorDireccion}"
-              },
-              "VertAlignment": "Center",
-              "Font": ";10;;",
-              "Border": ";;;;;;;solid:0,0,0",
-              "Brush": "solid:",
-              "TextBrush": "solid:0,0,0",
-              "TextOptions": {
-                "WordWrap": true
-              },
-              "Type": "Expression"
-            },
-            "14": {
-              "Ident": "StiText",
-              "Name": "Text14",
-              "Guid": "b0f76957b8a347f99bf48b04dfa17978",
-              "ClientRectangle": "0.4,2.66,8.8,0.56",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "Text": {
-                "Value": "({cabecera.receptorCodPostal}) {cabecera.receptorPoblacion}"
-              },
-              "VertAlignment": "Center",
-              "Font": ";10;;",
+              "Font": ";12;;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
@@ -904,56 +931,36 @@
             },
             "15": {
               "Ident": "StiText",
-              "Name": "EtiquetaCliente",
-              "Guid": "771ac140bca843bdb9008c03cf6f6afb",
-              "ClientRectangle": "0.4,0.12,8.8,0.4",
+              "Name": "Text13",
+              "Guid": "a3fa1c823a764f70a120a190baa292ed",
+              "ClientRectangle": "0.4,2,9.2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
-                "Value": "DATOS DEL CLIENTE"
+                "Value": "{cabecera.receptorDireccion}"
               },
-              "VertAlignment": "Center",
-              "Font": ";9;Bold;",
-              "Border": ";;;;;;;solid:Black",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
-              "TextBrush": "solid:Black",
+              "TextBrush": "solid:0,0,0",
               "Type": "Expression"
             },
             "16": {
               "Ident": "StiText",
-              "Name": "EtiquetaPostal",
-              "Guid": "a2649b0322dc40d7b67a8e0bffef416f",
-              "ClientRectangle": "10.1,0.12,8.5,0.4",
+              "Name": "Text14",
+              "Guid": "b0f76957b8a347f99bf48b04dfa17978",
+              "ClientRectangle": "0.4,2.6,9.2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
-                "Value": "DIRECCIÓN POSTAL"
+                "Value": "({cabecera.receptorCodPostal}) {cabecera.receptorPoblacion}"
               },
-              "VertAlignment": "Center",
-              "Font": ";9;Bold;",
-              "Border": ";;;;;;;solid:Black",
+              "Font": ";10;;",
+              "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
-              "TextBrush": "solid:Black",
-              "Type": "Expression"
-            },
-            "17": {
-              "Ident": "StiText",
-              "Name": "Text29",
-              "Guid": "db6fc5c2299d4c3d79f5cea301be0e28",
-              "ClientRectangle": "0.4,4,1.6,0.45",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "Text": {
-                "Value": "FECHA"
-              },
-              "VertAlignment": "Center",
-              "Font": ";11;Bold;",
-              "Border": ";;;;;;;solid:Black",
-              "Brush": "solid:",
-              "TextBrush": "solid:Black",
+              "TextBrush": "solid:0,0,0",
               "Type": "Expression"
             }
           },
@@ -970,8 +977,7 @@
         "3": {
           "Ident": "StiHeaderBand",
           "Name": "HeaderBand1",
-          "CanGrow": true,
-          "ClientRectangle": "0,11.2,19,0.8",
+          "ClientRectangle": "0,11.6,19,0.8",
           "Interaction": {
             "Ident": "StiInteraction"
           },
@@ -982,15 +988,13 @@
               "Ident": "StiText",
               "Name": "Text17",
               "Guid": "8730f39cdfba52873bd9d8d20dd3762f",
-              "ClientRectangle": "0.4,0.12,14.7,0.58",
+              "ClientRectangle": "0.4,0.2,16,0.4",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "Concepto"
               },
-              "VertAlignment": "Center",
-              "Font": ";10;Bold;",
               "Border": "Bottom;;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
@@ -1000,7 +1004,7 @@
               "Ident": "StiText",
               "Name": "Text21",
               "Guid": "670d95fa334f472d81d27a91a71f6bc2",
-              "ClientRectangle": "15.1,0.12,3.5,0.58",
+              "ClientRectangle": "16.8,0.2,2,0.4",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1008,8 +1012,6 @@
                 "Value": "Importe"
               },
               "HorAlignment": "Right",
-              "VertAlignment": "Center",
-              "Font": ";10;Bold;",
               "Border": "Bottom;;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
@@ -1021,8 +1023,7 @@
         "4": {
           "Ident": "StiDataBand",
           "Name": "Datalineas",
-          "CanGrow": true,
-          "ClientRectangle": "0,12.8,19,1",
+          "ClientRectangle": "0,13.2,19,1",
           "Interaction": {
             "Ident": "StiBandInteraction"
           },
@@ -1033,14 +1034,13 @@
               "Ident": "StiText",
               "Name": "Text23",
               "CanGrow": true,
-              "ClientRectangle": "0.4,0.08,14.7,0.8",
+              "ClientRectangle": "0.4,0,16,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "{lineas.descripcion}"
               },
-              "Font": ";10;;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
@@ -1052,7 +1052,7 @@
             "1": {
               "Ident": "StiText",
               "Name": "Text27",
-              "ClientRectangle": "15.1,0.08,3.5,0.8",
+              "ClientRectangle": "16.8,0,2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1060,17 +1060,15 @@
                 "Value": "{lineas.totalLinea}"
               },
               "HorAlignment": "Right",
-              "Font": ";10;;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
               "TextFormat": {
                 "Ident": "StiCurrencyFormatService",
+                "NegativePattern": 8,
                 "DecimalSeparator": ",",
-                "DecimalDigits": 2,
                 "GroupSeparator": ".",
                 "UseLocalSetting": false,
-                "NegativePattern": 8,
                 "PositivePattern": 3,
                 "Symbol": "€"
               }
@@ -1087,8 +1085,7 @@
         "5": {
           "Ident": "StiFooterBand",
           "Name": "FooterBand2",
-          "CanGrow": true,
-          "ClientRectangle": "0,14.6,19,1.8",
+          "ClientRectangle": "0,15,19,1.8",
           "Interaction": {
             "Ident": "StiInteraction"
           },
@@ -1098,7 +1095,7 @@
             "0": {
               "Ident": "StiText",
               "Name": "Text40",
-              "ClientRectangle": "15.1,0.04,3.5,0.75",
+              "ClientRectangle": "16.8,0,2,0.8",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1107,17 +1104,15 @@
               },
               "HorAlignment": "Right",
               "VertAlignment": "Center",
-              "Font": ";11;Bold;",
               "Border": "Top;;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
               "TextFormat": {
                 "Ident": "StiCurrencyFormatService",
+                "NegativePattern": 8,
                 "DecimalSeparator": ",",
-                "DecimalDigits": 2,
                 "GroupSeparator": ".",
                 "UseLocalSetting": false,
-                "NegativePattern": 8,
                 "PositivePattern": 3,
                 "Symbol": "€"
               }
@@ -1126,7 +1121,7 @@
               "Ident": "StiText",
               "Name": "Text38",
               "Guid": "4c49cdd9ff1e3b05554215f7b13efb29",
-              "ClientRectangle": "10.2,0.04,4.9,0.75",
+              "ClientRectangle": "11.2,0,5.4,0.8",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1135,8 +1130,7 @@
               },
               "HorAlignment": "Right",
               "VertAlignment": "Center",
-              "Font": ";10;Bold;",
-              "Border": "Top;;;;;;;solid:0,0,0",
+              "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
               "Type": "Expression"
@@ -1147,8 +1141,7 @@
         "6": {
           "Ident": "StiHeaderBand",
           "Name": "HeaderBand2",
-          "CanGrow": true,
-          "ClientRectangle": "0,17.2,19,0.6",
+          "ClientRectangle": "0,17.6,19,0.6",
           "Interaction": {
             "Ident": "StiInteraction"
           },
@@ -1158,7 +1151,7 @@
             "0": {
               "Ident": "StiText",
               "Name": "Text18",
-              "ClientRectangle": "0.4,0,3.2,0.6",
+              "ClientRectangle": "0.2,0,2.2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1166,8 +1159,6 @@
                 "Value": "BASE"
               },
               "HorAlignment": "Right",
-              "VertAlignment": "Center",
-              "Font": ";9;Bold;",
               "Border": "Bottom;;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
@@ -1177,7 +1168,7 @@
               "Ident": "StiText",
               "Name": "Text19",
               "Guid": "c738bd4d195a3cb57eae075c50a4d662",
-              "ClientRectangle": "3.6,0,2.3,0.6",
+              "ClientRectangle": "2.8,0,2.2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1185,8 +1176,6 @@
                 "Value": "% IVA"
               },
               "HorAlignment": "Right",
-              "VertAlignment": "Center",
-              "Font": ";9;Bold;",
               "Border": "Bottom;;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
@@ -1196,7 +1185,7 @@
               "Ident": "StiText",
               "Name": "Text20",
               "Guid": "14dcaccedb0930ee538359832d7df00c",
-              "ClientRectangle": "5.9,0,3.2,0.6",
+              "ClientRectangle": "5.4,0,2.2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1204,8 +1193,6 @@
                 "Value": "CUOTA"
               },
               "HorAlignment": "Right",
-              "VertAlignment": "Center",
-              "Font": ";9;Bold;",
               "Border": "Bottom;;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
@@ -1217,8 +1204,7 @@
         "7": {
           "Ident": "StiDataBand",
           "Name": "Databases",
-          "CanGrow": true,
-          "ClientRectangle": "0,18.6,19,0.6",
+          "ClientRectangle": "0,19,19,0.6",
           "Interaction": {
             "Ident": "StiBandInteraction"
           },
@@ -1229,7 +1215,7 @@
               "Ident": "StiText",
               "Name": "Text37",
               "Guid": "d5bafb80bb1bfa3665e7bd7ec54351d9",
-              "ClientRectangle": "5.9,0.03,3.2,0.51",
+              "ClientRectangle": "5.4,0,2.2,0.4",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1237,18 +1223,15 @@
                 "Value": "{bases.cuota}"
               },
               "HorAlignment": "Right",
-              "VertAlignment": "Center",
-              "Font": ";10;;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
               "TextFormat": {
                 "Ident": "StiCurrencyFormatService",
+                "NegativePattern": 8,
                 "DecimalSeparator": ",",
-                "DecimalDigits": 2,
                 "GroupSeparator": ".",
                 "UseLocalSetting": false,
-                "NegativePattern": 8,
                 "PositivePattern": 3,
                 "Symbol": "€"
               },
@@ -1258,7 +1241,7 @@
               "Ident": "StiText",
               "Name": "Text22",
               "Guid": "824c8bc2ae77eb098cb0fe6def43a92f",
-              "ClientRectangle": "0.4,0.03,3.2,0.51",
+              "ClientRectangle": "0.2,0,2.2,0.4",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1266,18 +1249,15 @@
                 "Value": "{bases.base}"
               },
               "HorAlignment": "Right",
-              "VertAlignment": "Center",
-              "Font": ";10;;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
               "TextFormat": {
                 "Ident": "StiCurrencyFormatService",
+                "NegativePattern": 8,
                 "DecimalSeparator": ",",
-                "DecimalDigits": 2,
                 "GroupSeparator": ".",
                 "UseLocalSetting": false,
-                "NegativePattern": 8,
                 "PositivePattern": 3,
                 "Symbol": "€"
               },
@@ -1286,7 +1266,7 @@
             "2": {
               "Ident": "StiText",
               "Name": "Text24",
-              "ClientRectangle": "3.6,0.03,2.3,0.51",
+              "ClientRectangle": "2.8,0,2.2,0.4",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1294,8 +1274,6 @@
                 "Value": "{bases.porcentaje}"
               },
               "HorAlignment": "Right",
-              "VertAlignment": "Center",
-              "Font": ";10;;",
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
@@ -1303,7 +1281,6 @@
                 "Ident": "StiNumberFormatService",
                 "NegativePattern": 1,
                 "DecimalSeparator": ",",
-                "DecimalDigits": 2,
                 "GroupSeparator": ".",
                 "UseLocalSetting": false
               }
@@ -1316,8 +1293,7 @@
         "8": {
           "Ident": "StiFooterBand",
           "Name": "FooterBand1",
-          "CanGrow": true,
-          "ClientRectangle": "0,20,19,6.2",
+          "ClientRectangle": "0,20.4,19,6.2",
           "Interaction": {
             "Ident": "StiInteraction"
           },
@@ -1328,7 +1304,7 @@
               "Ident": "StiText",
               "Name": "Text39",
               "Guid": "bbf14fc4f5944a48ea1bcdc085b990d8",
-              "ClientRectangle": "9.1,0.52,6,0.67",
+              "ClientRectangle": "11.2,0.4,5.4,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1337,8 +1313,7 @@
               },
               "HorAlignment": "Right",
               "VertAlignment": "Center",
-              "Font": ";11;Bold;",
-              "Border": "Top;;;;;;;solid:0,0,0",
+              "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
               "Type": "Expression"
@@ -1347,7 +1322,7 @@
               "Ident": "StiText",
               "Name": "Text41",
               "Guid": "327da162a0c9d9011b99f5f2daeb2614",
-              "ClientRectangle": "15.1,0.52,3.5,0.67",
+              "ClientRectangle": "16.8,0.4,2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1356,17 +1331,15 @@
               },
               "HorAlignment": "Right",
               "VertAlignment": "Center",
-              "Font": ";12;Bold;",
               "Border": "Top;;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
               "TextFormat": {
                 "Ident": "StiCurrencyFormatService",
+                "NegativePattern": 8,
                 "DecimalSeparator": ",",
-                "DecimalDigits": 2,
                 "GroupSeparator": ".",
                 "UseLocalSetting": false,
-                "NegativePattern": 8,
                 "PositivePattern": 3,
                 "Symbol": "€"
               },
@@ -1375,15 +1348,13 @@
             "2": {
               "Ident": "StiText",
               "Name": "Text42",
-              "ClientRectangle": "0.4,3.75,18.2,0.47",
+              "ClientRectangle": "0.2,4.6,18.6,0.4",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "Observaciones:"
               },
-              "VertAlignment": "Center",
-              "Font": ";9;Bold;",
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
@@ -1393,14 +1364,13 @@
               "Ident": "StiText",
               "Name": "Text44",
               "CanGrow": true,
-              "ClientRectangle": "0.4,4.28,18.2,1.26",
+              "ClientRectangle": "0.2,5,18.6,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "{cabecera.observaciones}"
               },
-              "Font": ";9;;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
@@ -1412,15 +1382,14 @@
               "Ident": "StiText",
               "Name": "Text1",
               "Guid": "b332df82350f41bb865153f49abba298",
-              "ClientRectangle": "0.4,1.68,18.2,0.47",
+              "ClientRectangle": "0.2,1.8,18.6,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "Observaciones Pago:"
               },
-              "VertAlignment": "Center",
-              "Font": ";9;Bold;",
+              "Font": ";8.25;;",
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
@@ -1431,14 +1400,14 @@
               "Name": "Text33",
               "Guid": "8b6fdc2bf486455595b2ad70073ce7fb",
               "CanGrow": true,
-              "ClientRectangle": "0.4,2.19,18.2,1.03",
+              "ClientRectangle": "0.2,2.4,18.6,0.8",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "{cabecera.observacionesPago}"
               },
-              "Font": ";9;;",
+              "Font": ";8.25;;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
@@ -1451,7 +1420,7 @@
               "Ident": "StiText",
               "Name": "Text25",
               "Guid": "fde0f4f7047b40dcb8b1b38129c70519",
-              "ClientRectangle": "9.1,0.02,6,0.45",
+              "ClientRectangle": "11.2,0,5.4,0.4",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1460,7 +1429,6 @@
               },
               "HorAlignment": "Right",
               "VertAlignment": "Center",
-              "Font": ";10;;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
@@ -1470,7 +1438,7 @@
               "Ident": "StiText",
               "Name": "Text28",
               "Guid": "f5f1a35a05ad411cb9cf8127383932cc",
-              "ClientRectangle": "15.1,0.02,3.5,0.45",
+              "ClientRectangle": "16.8,0,2,0.4",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1479,17 +1447,15 @@
               },
               "HorAlignment": "Right",
               "VertAlignment": "Center",
-              "Font": ";10;;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
               "TextFormat": {
                 "Ident": "StiCurrencyFormatService",
+                "NegativePattern": 8,
                 "DecimalSeparator": ",",
-                "DecimalDigits": 2,
                 "GroupSeparator": ".",
                 "UseLocalSetting": false,
-                "NegativePattern": 8,
                 "PositivePattern": 3,
                 "Symbol": "€"
               },
@@ -1501,8 +1467,16 @@
           "PrintIfEmpty": true
         }
       },
+      "PageWidth": 21.0,
+      "PageHeight": 29.7,
       "Watermark": {
         "TextBrush": "solid:50,0,0,0"
+      },
+      "Margins": {
+        "Left": 1.0,
+        "Right": 1.0,
+        "Top": 1.0,
+        "Bottom": 1.0
       }
     }
   }
