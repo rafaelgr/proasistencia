@@ -1,12 +1,12 @@
 {
   "ReportVersion": "2025.4.3",
-  "ReportGuid": "f04b0f722416e031c0562f53b122e36f",
+  "ReportGuid": "f34539a0c65952c0c8f772d2683eaf33",
   "ReportName": "FacturaProasistencia",
   "ReportAlias": "FacturaProasistencia",
   "ReportFile": "factcli_obras_proas.mrt",
   "ReportAuthor": "rafa@myariadna.com",
   "ReportCreated": "/Date(7200000+0100)/",
-  "ReportChanged": "/Date(1769169111000+0100)/",
+  "ReportChanged": "/Date(1797426010000+0100)/",
   "EngineVersion": "EngineV2",
   "ReportUnit": "Centimeters",
   "ScriptLanguage": "CSharp",
@@ -749,7 +749,7 @@
               "Ident": "StiText",
               "Name": "Text12",
               "Guid": "81cfcdecc907ac3cd1e9b1899f4e428b",
-              "ClientRectangle": "6,1.4,2.4,0.6",
+              "ClientRectangle": "6.4,1.4,2.4,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -787,7 +787,7 @@
             "2": {
               "Ident": "StiText",
               "Name": "Text1",
-              "ClientRectangle": "0.4,1.4,2.4,0.6",
+              "ClientRectangle": "0.4,1.4,3.2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -805,7 +805,7 @@
             "3": {
               "Ident": "StiText",
               "Name": "Text2",
-              "ClientRectangle": "3,3,5.4,0.6",
+              "ClientRectangle": "3.8,3,5,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -822,7 +822,7 @@
             "4": {
               "Ident": "StiText",
               "Name": "Text11",
-              "ClientRectangle": "0.4,0.6,2.4,0.6",
+              "ClientRectangle": "0.4,0.6,3.2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -841,7 +841,7 @@
               "Ident": "StiText",
               "Name": "Text14",
               "Guid": "97ffbd7e581145f9854d0011a044ad60",
-              "ClientRectangle": "3,0.6,2.8,0.6",
+              "ClientRectangle": "3.8,0.6,2.4,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -860,7 +860,7 @@
               "Ident": "StiText",
               "Name": "Text18",
               "Guid": "e63bdb5ae95346ba995b18a87e51a1ee",
-              "ClientRectangle": "6,0.6,2.4,0.6",
+              "ClientRectangle": "6.4,0.6,2.4,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -878,9 +878,12 @@
             "7": {
               "Ident": "StiText",
               "Name": "Text19",
-              "ClientRectangle": "3,1.4,2.8,0.6",
+              "ClientRectangle": "3.8,1.4,2.4,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{cabecera.refOferta}"
               },
               "HorAlignment": "Center",
               "VertAlignment": "Center",
@@ -894,12 +897,17 @@
               "Ident": "StiText",
               "Name": "Text26",
               "Guid": "1e69b60a15a94cf7b02b2d1342e80da4",
-              "ClientRectangle": "0.4,2.2,2.4,0.6",
+              "ClientRectangle": "0.4,2.2,3.2,0.6",
+              "Expressions": {
+                "0": {
+                  "Name": "Font"
+                }
+              },
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
-                "Value": "Nº Factura"
+                "Value": "{IIF(cabecera.totalConIva < 0, \"Fac. rectificativa\", \"Factura\")}"
               },
               "HorAlignment": "Center",
               "VertAlignment": "Center",
@@ -913,7 +921,7 @@
               "Ident": "StiText",
               "Name": "Text30",
               "Guid": "d981469669f143e3a1e9e6e414acf7dc",
-              "ClientRectangle": "3,2.2,5.4,0.6",
+              "ClientRectangle": "3.8,2.2,5,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -931,7 +939,7 @@
             "10": {
               "Ident": "StiText",
               "Name": "Text31",
-              "ClientRectangle": "0.4,3,2.4,0.6",
+              "ClientRectangle": "0.4,3,3.2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },

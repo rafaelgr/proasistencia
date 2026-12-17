@@ -685,7 +685,7 @@
             "0": {
               "Ident": "StiText",
               "Name": "Text15",
-              "ClientRectangle": "5.6,0.4,7.4,1",
+              "ClientRectangle": "0.4,0.16,18.2,1.1",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -693,13 +693,15 @@
                 "Value": "FONDOGAR SL"
               },
               "HorAlignment": "Center",
-              "Font": ";27.75;;",
+              "Font": ";27.75;Bold;",
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:DarkRed",
-              "Type": "Expression"
+              "Type": "Expression",
+              "VertAlignment": "Center"
             }
-          }
+          },
+          "CanGrow": true
         },
         "1": {
           "Ident": "StiPageFooterBand",
@@ -714,7 +716,7 @@
             "0": {
               "Ident": "StiText",
               "Name": "Text46",
-              "ClientRectangle": "0.4,0.96,18.4,0.6",
+              "ClientRectangle": "0.4,1.08,18.2,0.42",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -725,12 +727,13 @@
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "Type": "Expression"
+              "Type": "Expression",
+              "VertAlignment": "Center"
             },
             "1": {
               "Ident": "StiText",
               "Name": "Text7",
-              "ClientRectangle": "0.4,0.36,18.4,0.6",
+              "ClientRectangle": "0.4,0.15,18.2,0.86",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -738,18 +741,22 @@
                 "Value": "FONDOGAR, S.L.  R.M. MADRID. Tomo 8618, Secc. 8ª, Folio 166, Hoja M-138714 C.I.F.: B-81002057 – Avda. Ramón y Cajal 37 – 28470 - Cercedilla (Madrid)"
               },
               "HorAlignment": "Center",
-              "Font": ";7;;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
-              "Type": "Expression"
+              "Type": "Expression",
+              "VertAlignment": "Center",
+              "TextOptions": {
+                "WordWrap": true
+              }
             }
-          }
+          },
+          "CanGrow": true
         },
         "2": {
           "Ident": "StiDataBand",
           "Name": "Datacabecera",
-          "ClientRectangle": "0,2.8,19,8",
+          "ClientRectangle": "0,2.8,19,7.6",
           "Interaction": {
             "Ident": "StiBandInteraction"
           },
@@ -759,7 +766,7 @@
             "0": {
               "Ident": "StiText",
               "Name": "Text2",
-              "ClientRectangle": "0.4,4,9.2,0.6",
+              "ClientRectangle": "0.4,4.64,18.2,0.39",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -769,13 +776,18 @@
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "Type": "Expression"
+              "Type": "Expression",
+              "Font": ";10;;",
+              "VertAlignment": "Center",
+              "TextOptions": {
+                "WordWrap": true
+              }
             },
             "1": {
               "Ident": "StiText",
               "Name": "Text3",
               "Guid": "d227a58446d04de799fe829dbf83d648",
-              "ClientRectangle": "0.4,5,9.2,0.6",
+              "ClientRectangle": "0.4,5.16,18.2,0.39",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -785,13 +797,18 @@
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "Type": "Expression"
+              "Type": "Expression",
+              "Font": ";10;;",
+              "VertAlignment": "Center",
+              "TextOptions": {
+                "WordWrap": true
+              }
             },
             "2": {
               "Ident": "StiText",
               "Name": "Text4",
               "Guid": "4478f06ebb04465f8ea3a98acec6d2eb",
-              "ClientRectangle": "0.4,6.2,9.2,0.6",
+              "ClientRectangle": "0.4,6.16,18.2,0.34",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -801,13 +818,18 @@
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "Type": "Expression"
+              "Type": "Expression",
+              "Font": ";10;;",
+              "VertAlignment": "Center",
+              "TextOptions": {
+                "WordWrap": true
+              }
             },
             "3": {
               "Ident": "StiText",
               "Name": "Text5",
               "Guid": "58acf2194020429e94f15a60b4265d6d",
-              "ClientRectangle": "0.4,5.6,9.2,0.6",
+              "ClientRectangle": "0.4,5.68,18.2,0.39",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -817,12 +839,14 @@
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "Type": "Expression"
+              "Type": "Expression",
+              "Font": ";10;;",
+              "VertAlignment": "Center"
             },
             "4": {
               "Ident": "StiText",
               "Name": "Text6",
-              "ClientRectangle": "0.2,7,18.6,0.8",
+              "ClientRectangle": "0.4,6.59,18.2,0.72",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -832,21 +856,26 @@
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "Type": "Expression"
+              "Type": "Expression",
+              "Font": ";10;Bold;",
+              "VertAlignment": "Center",
+              "TextOptions": {
+                "WordWrap": true
+              }
             },
             "5": {
               "Ident": "StiText",
               "Name": "Text8",
               "Guid": "c0026a475bed465ea99a31333d01e254",
               "CanGrow": true,
-              "ClientRectangle": "10.4,0.2,8.4,0.8",
+              "ClientRectangle": "10.1,0.55,8.5,0.88",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "{cabecera.receptorNombre}"
               },
-              "Font": ";10;;",
+              "Font": ";11;Bold;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
@@ -859,7 +888,7 @@
               "Ident": "StiText",
               "Name": "Text9",
               "Guid": "799ca108ab504f04a2976138997ab444",
-              "ClientRectangle": "10.4,1.4,8.4,0.6",
+              "ClientRectangle": "10.1,1.5,8.5,0.62",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -870,13 +899,17 @@
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
-              "Type": "Expression"
+              "Type": "Expression",
+              "VertAlignment": "Center",
+              "TextOptions": {
+                "WordWrap": true
+              }
             },
             "7": {
               "Ident": "StiText",
               "Name": "Text10",
               "Guid": "b7146988c7f7431381a905862420fbd9",
-              "ClientRectangle": "10.4,2,8.4,0.6",
+              "ClientRectangle": "10.1,2.17,8.5,0.55",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -887,13 +920,17 @@
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
-              "Type": "Expression"
+              "Type": "Expression",
+              "VertAlignment": "Center",
+              "TextOptions": {
+                "WordWrap": true
+              }
             },
             "8": {
               "Ident": "StiText",
               "Name": "Text16",
               "Guid": "5b22ec6511b14a4aa83ba1d5b131eb9e",
-              "ClientRectangle": "10.4,2.6,8.4,0.6",
+              "ClientRectangle": "10.1,2.76,8.5,0.5",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -904,12 +941,13 @@
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
-              "Type": "Expression"
+              "Type": "Expression",
+              "VertAlignment": "Center"
             },
             "9": {
               "Ident": "StiText",
               "Name": "Text26",
-              "ClientRectangle": "7,3.4,2.8,0.6",
+              "ClientRectangle": "2,4,2.6,0.45",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -919,64 +957,32 @@
               "Font": ";10;;",
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
-              "TextBrush": "solid:Black"
+              "TextBrush": "solid:Black",
+              "VertAlignment": "Center"
             },
             "10": {
               "Ident": "StiText",
               "Name": "Text30",
               "Guid": "db99468ae5e444e48d437c57faef789f",
-              "ClientRectangle": "0.4,3.4,2,0.6",
+              "ClientRectangle": "0.4,3.55,8.8,0.45",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
-                "Value": "FACTURA: "
+                "Value": "{IIF(cabecera.totalConIva < 0, \"Fac. rectificativa\", \"Factura\")} {cabecera.serie}-{cabecera.ano}-{cabecera.numero.ToString(\"000000\")}"
               },
-              "Font": ";10;;",
+              "Font": ";11;Bold;",
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "Type": "Expression"
+              "Type": "Expression",
+              "VertAlignment": "Center"
             },
             "11": {
               "Ident": "StiText",
-              "Name": "Text31",
-              "Guid": "538db025b0494e0c8f161d02a237d78d",
-              "ClientRectangle": "2.4,3.4,2.8,0.6",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "Text": {
-                "Value": "{cabecera.serie}-{cabecera.ano}-{cabecera.numero.ToString(\"000000\")}"
-              },
-              "Font": ";10;;",
-              "Border": ";;;;;;;solid:Black",
-              "Brush": "solid:",
-              "TextBrush": "solid:Black",
-              "Type": "Expression"
-            },
-            "12": {
-              "Ident": "StiText",
-              "Name": "Text32",
-              "Guid": "5577ff66d021491c9415b0eb2edf7eb5",
-              "ClientRectangle": "5.4,3.4,1.6,0.6",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "Text": {
-                "Value": "FECHA: "
-              },
-              "Font": ";10;;",
-              "Border": ";;;;;;;solid:Black",
-              "Brush": "solid:",
-              "TextBrush": "solid:Black",
-              "Type": "Expression"
-            },
-            "13": {
-              "Ident": "StiText",
               "Name": "Text11",
               "Guid": "5be4f2e2377d44ac89da77ff75fe1cfd",
-              "ClientRectangle": "0.4,1.4,9.2,0.6",
+              "ClientRectangle": "0.4,1.5,8.8,0.48",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -987,21 +993,22 @@
               "Border": ";;;;;;;solid:Black",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "Type": "Expression"
+              "Type": "Expression",
+              "VertAlignment": "Center"
             },
-            "14": {
+            "12": {
               "Ident": "StiText",
               "Name": "Text12",
               "Guid": "499700548b3d4b27adf28f7a6a961d6f",
               "CanGrow": true,
-              "ClientRectangle": "0.4,0.2,9.2,0.8",
+              "ClientRectangle": "0.4,0.55,8.8,0.88",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
               "Text": {
                 "Value": "{cabecera.receptorNombre}"
               },
-              "Font": ";12;;",
+              "Font": ";11;Bold;",
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
@@ -1010,11 +1017,11 @@
               },
               "Type": "Expression"
             },
-            "15": {
+            "13": {
               "Ident": "StiText",
               "Name": "Text13",
               "Guid": "0a34c729a7a8468f9f7e5fdc6bda6bfb",
-              "ClientRectangle": "0.4,2,9.2,0.6",
+              "ClientRectangle": "0.4,2.04,8.8,0.55",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1025,13 +1032,17 @@
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
-              "Type": "Expression"
+              "Type": "Expression",
+              "VertAlignment": "Center",
+              "TextOptions": {
+                "WordWrap": true
+              }
             },
-            "16": {
+            "14": {
               "Ident": "StiText",
               "Name": "Text14",
               "Guid": "afb8d6f664dd44f0ae65d161705666a8",
-              "ClientRectangle": "0.4,2.6,9.2,0.6",
+              "ClientRectangle": "0.4,2.66,8.8,0.56",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1042,6 +1053,64 @@
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
+              "Type": "Expression",
+              "VertAlignment": "Center",
+              "TextOptions": {
+                "WordWrap": true
+              }
+            },
+            "15": {
+              "Ident": "StiText",
+              "Name": "EtiquetaCliente",
+              "Guid": "2ccec1d9372642c1b117a338f756f7be",
+              "ClientRectangle": "0.4,0.12,8.8,0.4",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "DATOS DEL CLIENTE"
+              },
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "16": {
+              "Ident": "StiText",
+              "Name": "EtiquetaPostal",
+              "Guid": "d43ada85c37d46d8bae6b8146fff3c33",
+              "ClientRectangle": "10.1,0.12,8.5,0.4",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "DIRECCIÓN POSTAL"
+              },
+              "VertAlignment": "Center",
+              "Font": ";9;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "17": {
+              "Ident": "StiText",
+              "Name": "Text29",
+              "Guid": "bfef066b313e44e895b69ea80cc227d9",
+              "ClientRectangle": "0.4,4,1.6,0.45",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "FECHA"
+              },
+              "VertAlignment": "Center",
+              "Font": ";11;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
               "Type": "Expression"
             }
           },
@@ -1053,12 +1122,13 @@
             "3": "fechaOrden",
             "4": "ASC",
             "5": "numero"
-          }
+          },
+          "CanGrow": true
         },
         "3": {
           "Ident": "StiHeaderBand",
           "Name": "HeaderBand1",
-          "ClientRectangle": "0,11.6,19,0.8",
+          "ClientRectangle": "0,11.2,19,0.8",
           "Interaction": {
             "Ident": "StiInteraction"
           },
@@ -1069,7 +1139,7 @@
               "Ident": "StiText",
               "Name": "Text17",
               "Guid": "8730f39cdfba52873bd9d8d20dd3762f",
-              "ClientRectangle": "0.4,0.2,16,0.4",
+              "ClientRectangle": "0.4,0.12,14.7,0.58",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1079,13 +1149,15 @@
               "Border": "Bottom;;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "Type": "Expression"
+              "Type": "Expression",
+              "Font": ";10;Bold;",
+              "VertAlignment": "Center"
             },
             "1": {
               "Ident": "StiText",
               "Name": "Text21",
               "Guid": "670d95fa334f472d81d27a91a71f6bc2",
-              "ClientRectangle": "16.8,0.2,2,0.4",
+              "ClientRectangle": "15.1,0.12,3.5,0.58",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1096,15 +1168,18 @@
               "Border": "Bottom;;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "Type": "Expression"
+              "Type": "Expression",
+              "Font": ";10;Bold;",
+              "VertAlignment": "Center"
             }
           },
-          "PrintIfEmpty": true
+          "PrintIfEmpty": true,
+          "CanGrow": true
         },
         "4": {
           "Ident": "StiDataBand",
           "Name": "Datalineas",
-          "ClientRectangle": "0,13.2,19,1",
+          "ClientRectangle": "0,12.8,19,1",
           "Interaction": {
             "Ident": "StiBandInteraction"
           },
@@ -1115,7 +1190,7 @@
               "Ident": "StiText",
               "Name": "Text23",
               "CanGrow": true,
-              "ClientRectangle": "0.4,0,16,0.6",
+              "ClientRectangle": "0.4,0.08,14.7,0.8",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1128,12 +1203,13 @@
               "TextOptions": {
                 "WordWrap": true
               },
-              "Type": "DataColumn"
+              "Type": "DataColumn",
+              "Font": ";10;;"
             },
             "1": {
               "Ident": "StiText",
               "Name": "Text27",
-              "ClientRectangle": "16.8,0,2,0.6",
+              "ClientRectangle": "15.1,0.08,3.5,0.8",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1146,13 +1222,15 @@
               "TextBrush": "solid:0,0,0",
               "TextFormat": {
                 "Ident": "StiCurrencyFormatService",
-                "NegativePattern": 8,
                 "DecimalSeparator": ",",
+                "DecimalDigits": 2,
                 "GroupSeparator": ".",
                 "UseLocalSetting": false,
+                "NegativePattern": 8,
                 "PositivePattern": 3,
                 "Symbol": "€"
-              }
+              },
+              "Font": ";10;;"
             }
           },
           "DataSourceName": "lineas",
@@ -1161,12 +1239,13 @@
           "Sort": {
             "0": "ASC",
             "1": "linea"
-          }
+          },
+          "CanGrow": true
         },
         "5": {
           "Ident": "StiFooterBand",
           "Name": "FooterBand2",
-          "ClientRectangle": "0,15,19,1.8",
+          "ClientRectangle": "0,14.6,19,1.8",
           "Interaction": {
             "Ident": "StiInteraction"
           },
@@ -1176,7 +1255,7 @@
             "0": {
               "Ident": "StiText",
               "Name": "Text40",
-              "ClientRectangle": "16.8,0,2,0.8",
+              "ClientRectangle": "15.1,0.04,3.5,0.75",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1190,19 +1269,21 @@
               "TextBrush": "solid:Black",
               "TextFormat": {
                 "Ident": "StiCurrencyFormatService",
-                "NegativePattern": 8,
                 "DecimalSeparator": ",",
+                "DecimalDigits": 2,
                 "GroupSeparator": ".",
                 "UseLocalSetting": false,
+                "NegativePattern": 8,
                 "PositivePattern": 3,
                 "Symbol": "€"
-              }
+              },
+              "Font": ";11;Bold;"
             },
             "1": {
               "Ident": "StiText",
               "Name": "Text38",
               "Guid": "4c49cdd9ff1e3b05554215f7b13efb29",
-              "ClientRectangle": "11.2,0,5.4,0.8",
+              "ClientRectangle": "10.2,0.04,4.9,0.75",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1211,18 +1292,20 @@
               },
               "HorAlignment": "Right",
               "VertAlignment": "Center",
-              "Border": ";;;;;;;solid:0,0,0",
+              "Border": "Top;;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
-              "Type": "Expression"
+              "Type": "Expression",
+              "Font": ";10;Bold;"
             }
           },
-          "PrintIfEmpty": true
+          "PrintIfEmpty": true,
+          "CanGrow": true
         },
         "6": {
           "Ident": "StiHeaderBand",
           "Name": "HeaderBand2",
-          "ClientRectangle": "0,17.6,19,0.6",
+          "ClientRectangle": "0,17.2,19,0.6",
           "Interaction": {
             "Ident": "StiInteraction"
           },
@@ -1232,7 +1315,7 @@
             "0": {
               "Ident": "StiText",
               "Name": "Text18",
-              "ClientRectangle": "0.2,0,2.2,0.6",
+              "ClientRectangle": "0.4,0,3.2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1243,13 +1326,15 @@
               "Border": "Bottom;;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "Type": "Expression"
+              "Type": "Expression",
+              "Font": ";9;Bold;",
+              "VertAlignment": "Center"
             },
             "1": {
               "Ident": "StiText",
               "Name": "Text19",
               "Guid": "c738bd4d195a3cb57eae075c50a4d662",
-              "ClientRectangle": "2.8,0,2.2,0.6",
+              "ClientRectangle": "3.6,0,2.3,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1260,13 +1345,15 @@
               "Border": "Bottom;;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "Type": "Expression"
+              "Type": "Expression",
+              "Font": ";9;Bold;",
+              "VertAlignment": "Center"
             },
             "2": {
               "Ident": "StiText",
               "Name": "Text20",
               "Guid": "14dcaccedb0930ee538359832d7df00c",
-              "ClientRectangle": "5.4,0,2.2,0.6",
+              "ClientRectangle": "5.9,0,3.2,0.6",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1277,15 +1364,18 @@
               "Border": "Bottom;;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:Black",
-              "Type": "Expression"
+              "Type": "Expression",
+              "Font": ";9;Bold;",
+              "VertAlignment": "Center"
             }
           },
-          "PrintIfEmpty": true
+          "PrintIfEmpty": true,
+          "CanGrow": true
         },
         "7": {
           "Ident": "StiDataBand",
           "Name": "Databases",
-          "ClientRectangle": "0,19,19,0.6",
+          "ClientRectangle": "0,18.6,19,0.6",
           "Interaction": {
             "Ident": "StiBandInteraction"
           },
@@ -1296,7 +1386,7 @@
               "Ident": "StiText",
               "Name": "Text37",
               "Guid": "d5bafb80bb1bfa3665e7bd7ec54351d9",
-              "ClientRectangle": "5.4,0,2.2,0.4",
+              "ClientRectangle": "5.9,0.03,3.2,0.51",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1309,20 +1399,23 @@
               "TextBrush": "solid:0,0,0",
               "TextFormat": {
                 "Ident": "StiCurrencyFormatService",
-                "NegativePattern": 8,
                 "DecimalSeparator": ",",
+                "DecimalDigits": 2,
                 "GroupSeparator": ".",
                 "UseLocalSetting": false,
+                "NegativePattern": 8,
                 "PositivePattern": 3,
                 "Symbol": "€"
               },
-              "Type": "DataColumn"
+              "Type": "DataColumn",
+              "Font": ";10;;",
+              "VertAlignment": "Center"
             },
             "1": {
               "Ident": "StiText",
               "Name": "Text22",
               "Guid": "824c8bc2ae77eb098cb0fe6def43a92f",
-              "ClientRectangle": "0.2,0,2.2,0.4",
+              "ClientRectangle": "0.4,0.03,3.2,0.51",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1335,19 +1428,22 @@
               "TextBrush": "solid:0,0,0",
               "TextFormat": {
                 "Ident": "StiCurrencyFormatService",
-                "NegativePattern": 8,
                 "DecimalSeparator": ",",
+                "DecimalDigits": 2,
                 "GroupSeparator": ".",
                 "UseLocalSetting": false,
+                "NegativePattern": 8,
                 "PositivePattern": 3,
                 "Symbol": "€"
               },
-              "Type": "DataColumn"
+              "Type": "DataColumn",
+              "Font": ";10;;",
+              "VertAlignment": "Center"
             },
             "2": {
               "Ident": "StiText",
               "Name": "Text24",
-              "ClientRectangle": "2.8,0,2.2,0.4",
+              "ClientRectangle": "3.6,0.03,2.3,0.51",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1362,19 +1458,23 @@
                 "Ident": "StiNumberFormatService",
                 "NegativePattern": 1,
                 "DecimalSeparator": ",",
+                "DecimalDigits": 2,
                 "GroupSeparator": ".",
                 "UseLocalSetting": false
-              }
+              },
+              "Font": ";10;;",
+              "VertAlignment": "Center"
             }
           },
           "DataSourceName": "bases",
           "DataRelationName": "cabecera_bases",
-          "MasterComponent": "Datacabecera"
+          "MasterComponent": "Datacabecera",
+          "CanGrow": true
         },
         "8": {
           "Ident": "StiFooterBand",
           "Name": "FooterBand1",
-          "ClientRectangle": "0,20.4,19,6.2",
+          "ClientRectangle": "0,20,19,6.2",
           "Interaction": {
             "Ident": "StiInteraction"
           },
@@ -1383,80 +1483,9 @@
           "Components": {
             "0": {
               "Ident": "StiText",
-              "Name": "Text42",
-              "ClientRectangle": "0.2,4.6,18.6,0.4",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "Text": {
-                "Value": "Observaciones:"
-              },
-              "Border": ";;;;;;;solid:Black",
-              "Brush": "solid:",
-              "TextBrush": "solid:Black",
-              "Type": "Expression"
-            },
-            "1": {
-              "Ident": "StiText",
-              "Name": "Text44",
-              "CanGrow": true,
-              "ClientRectangle": "0.2,5,18.6,0.6",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "Text": {
-                "Value": "{cabecera.observaciones}"
-              },
-              "Border": ";;;;;;;solid:0,0,0",
-              "Brush": "solid:",
-              "TextBrush": "solid:0,0,0",
-              "TextOptions": {
-                "WordWrap": true
-              }
-            },
-            "2": {
-              "Ident": "StiText",
-              "Name": "Text1",
-              "Guid": "b332df82350f41bb865153f49abba298",
-              "ClientRectangle": "0.2,1.8,18.6,0.6",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "Text": {
-                "Value": "Observaciones Pago:"
-              },
-              "Font": ";8.25;;",
-              "Border": ";;;;;;;solid:Black",
-              "Brush": "solid:",
-              "TextBrush": "solid:Black",
-              "Type": "Expression"
-            },
-            "3": {
-              "Ident": "StiText",
-              "Name": "Text33",
-              "Guid": "8b6fdc2bf486455595b2ad70073ce7fb",
-              "CanGrow": true,
-              "ClientRectangle": "0.2,2.4,18.6,0.8",
-              "Interaction": {
-                "Ident": "StiInteraction"
-              },
-              "Text": {
-                "Value": "{cabecera.observacionesPago}"
-              },
-              "Font": ";8.25;;",
-              "Border": ";;;;;;;solid:0,0,0",
-              "Brush": "solid:",
-              "TextBrush": "solid:0,0,0",
-              "TextOptions": {
-                "WordWrap": true
-              },
-              "Type": "Expression"
-            },
-            "4": {
-              "Ident": "StiText",
               "Name": "Text39",
               "Guid": "9a690cd533ef44b9882256d98b1f915e",
-              "ClientRectangle": "11.2,0.4,5.4,0.6",
+              "ClientRectangle": "9.1,0.52,6,0.67",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1465,16 +1494,17 @@
               },
               "HorAlignment": "Right",
               "VertAlignment": "Center",
-              "Border": ";;;;;;;solid:0,0,0",
+              "Border": "Top;;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
-              "Type": "Expression"
+              "Type": "Expression",
+              "Font": ";11;Bold;"
             },
-            "5": {
+            "1": {
               "Ident": "StiText",
               "Name": "Text41",
               "Guid": "df3fc8aa19ff4ce3a3762f5384df9c5c",
-              "ClientRectangle": "16.8,0.4,2,0.6",
+              "ClientRectangle": "15.1,0.52,3.5,0.67",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1488,20 +1518,97 @@
               "TextBrush": "solid:Black",
               "TextFormat": {
                 "Ident": "StiCurrencyFormatService",
-                "NegativePattern": 8,
                 "DecimalSeparator": ",",
+                "DecimalDigits": 2,
                 "GroupSeparator": ".",
                 "UseLocalSetting": false,
+                "NegativePattern": 8,
                 "PositivePattern": 3,
                 "Symbol": "€"
               },
-              "Type": "DataColumn"
+              "Type": "DataColumn",
+              "Font": ";12;Bold;"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text42",
+              "ClientRectangle": "0.4,3.75,18.2,0.47",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Observaciones:"
+              },
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression",
+              "Font": ";9;Bold;",
+              "VertAlignment": "Center"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "Text44",
+              "CanGrow": true,
+              "ClientRectangle": "0.4,4.28,18.2,1.26",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{cabecera.observaciones}"
+              },
+              "Border": ";;;;;;;solid:0,0,0",
+              "Brush": "solid:",
+              "TextBrush": "solid:0,0,0",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Font": ";9;;"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "Text1",
+              "Guid": "b332df82350f41bb865153f49abba298",
+              "ClientRectangle": "0.4,1.68,18.2,0.47",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Observaciones Pago:"
+              },
+              "Font": ";9;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression",
+              "VertAlignment": "Center"
+            },
+            "5": {
+              "Ident": "StiText",
+              "Name": "Text33",
+              "Guid": "8b6fdc2bf486455595b2ad70073ce7fb",
+              "CanGrow": true,
+              "ClientRectangle": "0.4,2.19,18.2,1.03",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "{cabecera.observacionesPago}"
+              },
+              "Font": ";9;;",
+              "Border": ";;;;;;;solid:0,0,0",
+              "Brush": "solid:",
+              "TextBrush": "solid:0,0,0",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
             },
             "6": {
               "Ident": "StiText",
               "Name": "Text25",
               "Guid": "a30ccb4e4917474080a2ad86127665f4",
-              "ClientRectangle": "11.2,0,5.4,0.4",
+              "ClientRectangle": "9.1,0.02,6,0.45",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1513,13 +1620,14 @@
               "Border": ";;;;;;;solid:0,0,0",
               "Brush": "solid:",
               "TextBrush": "solid:0,0,0",
-              "Type": "Expression"
+              "Type": "Expression",
+              "Font": ";10;;"
             },
             "7": {
               "Ident": "StiText",
               "Name": "Text28",
               "Guid": "05377a2c97e846ce9cc0c1e0d4e7695e",
-              "ClientRectangle": "16.8,0,2,0.4",
+              "ClientRectangle": "15.1,0.02,3.5,0.45",
               "Interaction": {
                 "Ident": "StiInteraction"
               },
@@ -1533,19 +1641,22 @@
               "TextBrush": "solid:Black",
               "TextFormat": {
                 "Ident": "StiCurrencyFormatService",
-                "NegativePattern": 8,
                 "DecimalSeparator": ",",
+                "DecimalDigits": 2,
                 "GroupSeparator": ".",
                 "UseLocalSetting": false,
+                "NegativePattern": 8,
                 "PositivePattern": 3,
                 "Symbol": "€"
               },
-              "Type": "DataColumn"
+              "Type": "DataColumn",
+              "Font": ";10;;"
             }
           },
           "ResetPageNumber": true,
           "NewPageAfter": true,
-          "PrintIfEmpty": true
+          "PrintIfEmpty": true,
+          "CanGrow": true
         }
       },
       "PageWidth": 21.0,
