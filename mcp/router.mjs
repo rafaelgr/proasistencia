@@ -15,7 +15,7 @@ function autenticarMcp(req, res, next) {
 }
 
 const router = Router();
-//router.use(autenticarMcp);
+router.use(autenticarMcp);
 router.use(express.json());
 
 router.post("/", async (req, res) => {
